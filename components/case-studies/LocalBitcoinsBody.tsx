@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 /* LocalBitcoins case study, sections 01-04.
  *
@@ -28,7 +28,7 @@ const fadeUp = {
 };
 
 const inter = "font-[family-name:var(--font-inter)]";
-const section = "mx-auto max-w-5xl px-6 py-16 md:py-24 border-t border-black/5";
+const section = "mx-auto max-w-5xl px-6 py-14 md:py-20 border-t border-black/5";
 
 /* Reveals are withheld entirely under prefers-reduced-motion rather than shortened,
  * so a reduced-motion reader gets the finished layout with nothing animating in. */
@@ -578,175 +578,182 @@ function SectionGoals() {
 
 /* ---------------------------------------------------------------- 06 changes */
 
-const ESCROW_STEPS = ["Offer accepted", "Money in escrow", "Seller confirms", "Bitcoin released"];
+/* Real screens from the Figma files, not redrawn. Crops stop above the footer and
+ * long scrolls so each frame shows one idea. */
 
+function Shot({
+  src,
+  w,
+  h,
+  alt,
+  label,
+  sizes,
+}: {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+  label?: string;
+  sizes: string;
+}) {
+  return (
+    <figure className="min-w-0">
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+        <Image src={src} alt={alt} width={w} height={h} sizes={sizes} className="w-full h-auto block" />
+      </div>
+      {label && (
+        <figcaption className={`${inter} mt-3 text-xs text-[#0a0a0a]/45`}>{label}</figcaption>
+      )}
+    </figure>
+  );
+}
+
+const TRADE_STEPS = [
+  { s: "pending", h: 476, label: "Pay the seller", sub: "Exact instructions and a live countdown" },
+  { s: "confirmed", h: 740, label: "Wait for release", sub: "You always know who acts next" },
+  { s: "released", h: 536, label: "Bitcoin released", sub: "Proof of what happened, and when" },
+];
+const STEP_MS = 3800;
+const TALLEST = Math.max(...TRADE_STEPS.map((t) => t.h));
+
+/* One trade, played through. Slices of the real mobile trade screens (status and
+ * escrow steps only) crossfade inside a single card whose height eases to fit each
+ * state, while the step list fills like a progress bar. Runs only while on screen,
+ * pauses on hover, any step can be clicked, and reduced motion gets a still card
+ * that changes only when a step is chosen. */
 function EscrowVisual() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const [active, setActive] = useState(0);
+  const [hover, setHover] = useState(false);
+  const playing = !reduce && inView && !hover;
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = setTimeout(() => setActive((a) => (a + 1) % TRADE_STEPS.length), STEP_MS);
+    return () => clearTimeout(id);
+  }, [playing, active]);
+
+  const smooth = { duration: reduce ? 0 : 0.7, ease };
+
   return (
-    <div className="flex flex-col gap-5">
-      {(["before", "after"] as const).map((state) => (
-        <div key={state} className="rounded-3xl bg-[#eceae5] p-5">
-          <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
-            {state}
-          </p>
-          <div className="flex items-center gap-2">
-            {ESCROW_STEPS.map((label, i) => {
-              /* before: only the first checkpoint is known, the rest is a dark box */
-              const lit = state === "after" || i === 0;
-              return (
-                <div key={label} className="flex-1 flex flex-col gap-2">
-                  <div
-                    className="h-1.5 rounded-full w-full"
-                    style={{ backgroundColor: lit ? LBC : "rgba(10,10,10,0.14)" }}
+    <div
+      ref={ref}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      className="rounded-3xl bg-[#eceae5] p-5 md:px-12 md:py-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center"
+    >
+      <ol className="grid grid-cols-3 gap-3 md:flex md:flex-col md:gap-6">
+        {TRADE_STEPS.map((t, i) => {
+          const on = i === active;
+          const done = i < active;
+          return (
+            <li key={t.s}>
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                aria-pressed={on}
+                className="w-full text-left cursor-pointer group"
+              >
+                <span className="block h-[3px] w-full overflow-hidden rounded-full bg-[#0a0a0a]/10">
+                  <motion.span
+                    key={on ? `run-${active}-${playing}` : `idle-${i}`}
+                    className="block h-full rounded-full"
+                    style={{ backgroundColor: LBC, originX: 0 }}
+                    initial={{ scaleX: done ? 1 : 0 }}
+                    animate={{ scaleX: on || done ? 1 : 0 }}
+                    transition={
+                      on && playing
+                        ? { duration: STEP_MS / 1000, ease: "linear" }
+                        : { duration: reduce ? 0 : 0.4, ease }
+                    }
                   />
-                  <span
-                    className={`${inter} text-[10px] leading-tight`}
-                    style={{ color: lit ? "rgba(10,10,10,0.7)" : "rgba(10,10,10,0.3)" }}
-                  >
-                    {state === "after" || i === 0 ? label : "?"}
+                </span>
+                <span
+                  className={`${inter} mt-3 block text-xs md:text-base font-medium transition-colors duration-500`}
+                  style={{ color: on ? INK : "rgba(10,10,10,0.4)" }}
+                >
+                  <span className="hidden md:inline mr-2 tabular-nums" style={{ color: on ? LBC : undefined }}>
+                    0{i + 1}
                   </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-      <div className="rounded-3xl bg-[#eceae5] p-5">
-        <p className={`${inter} text-sm text-[#0a0a0a]/35 line-through`}>“Funds pending release.”</p>
-        <p className={`${inter} mt-2 text-sm text-[#0a0a0a]/85`}>
-          “Your money is safely held until you confirm you’ve been paid.”
-        </p>
-      </div>
-    </div>
-  );
-}
+                  {t.label}
+                </span>
+                <span
+                  className={`${inter} hidden md:block mt-1 text-sm leading-snug transition-colors duration-500`}
+                  style={{ color: on ? "rgba(10,10,10,0.6)" : "rgba(10,10,10,0.3)" }}
+                >
+                  {t.sub}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
 
-const SIGNALS = [
-  { k: "Completed trades", a: "1,200+", b: "3" },
-  { k: "Verification", a: "Tier 3", b: "Tier 1" },
-  { k: "Feedback", a: "99%+", b: "None yet" },
-  { k: "Typical release", a: "Minutes", b: "Unknown" },
-];
-
-function TrustVisual() {
-  return (
-    <div>
-      <div className="grid grid-cols-2 gap-4">
-        {(["a", "b"] as const).map((who) => (
-          <div key={who} className="rounded-3xl bg-[#eceae5] p-5">
-            <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
-              Trader {who.toUpperCase()}
-            </p>
-            <dl className="flex flex-col gap-3">
-              {SIGNALS.map((s) => (
-                <div key={s.k}>
-                  <dt className={`${inter} text-[11px] text-[#0a0a0a]/40`}>{s.k}</dt>
-                  <dd
-                    className={`${inter} text-sm`}
-                    style={{ color: who === "a" ? LBC : "rgba(10,10,10,0.55)" }}
-                  >
-                    {who === "a" ? s.a : s.b}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      <p className={`${inter} mt-4 text-sm text-[#0a0a0a]/60`}>
-        Who would you send €200 to?{" "}
-        <span className="text-[#0a0a0a]/35">Illustrative values; the four signals are real.</span>
-      </p>
-    </div>
-  );
-}
-
-const UNLOCKS = [
-  { ask: "Email and phone", get: "Start trading" },
-  { ask: "ID document", get: "Higher limits" },
-  { ask: "Proof of address", get: "Full access" },
-];
-
-function VerificationVisual() {
-  return (
-    <div className="flex flex-col gap-3">
-      {UNLOCKS.map((u, i) => (
-        <div
-          key={u.ask}
-          className="rounded-3xl bg-[#eceae5] p-5 flex items-center justify-between gap-4"
-          style={{ marginLeft: `${i * 10}%` }}
+      {/* Reserve the tallest state so the page never jumps; the card eases inside it,
+       *  growing from its centre so it stays level with the step list. */}
+      <div className="relative mx-auto w-full max-w-[300px] md:max-w-[290px]" style={{ aspectRatio: `750 / ${TALLEST}` }}>
+        <motion.div
+          className="absolute inset-x-0 top-1/2 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_24px_48px_-24px_rgba(0,40,80,0.35)]"
+          style={{ y: "-50%" }}
+          initial={false}
+          animate={{ height: `${(TRADE_STEPS[active].h / TALLEST) * 100}%` }}
+          transition={smooth}
         >
-          <span className={`${inter} text-sm text-[#0a0a0a]/55`}>{u.ask}</span>
-          <span className={`${inter} text-sm`} style={{ color: LBC }}>
-            → {u.get}
-          </span>
-        </div>
-      ))}
-      <p className={`${inter} mt-1 text-sm text-[#0a0a0a]/45`}>
-        One ask, one unlock. Tier 0 was removed entirely, so signup and Tier 1 became a single
-        journey.
-      </p>
-    </div>
-  );
-}
-
-const MARKETS = ["MX", "FI", "US", "IN", "NG", "PH"];
-
-function WorldVisual() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {MARKETS.map((m) => (
-        <span
-          key={m}
-          className={`${inter} rounded-full border px-4 py-2 text-sm`}
-          style={{ borderColor: "rgba(0,110,185,0.25)", color: LBC }}
-        >
-          {m}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-const HOMES = ["Active trades", "Wallet", "Reputation"];
-
-function DashboardVisual() {
-  return (
-    <div className="grid grid-cols-3 gap-3">
-      {HOMES.map((h) => (
-        <div key={h} className="rounded-3xl bg-[#eceae5] p-5">
-          <div className="h-1.5 w-8 rounded-full mb-4" style={{ backgroundColor: LBC }} />
-          <p className={`${inter} text-sm text-[#0a0a0a]/75`}>{h}</p>
-        </div>
-      ))}
+          {TRADE_STEPS.map((t, i) => (
+            <motion.div
+              key={t.s}
+              className="absolute inset-x-0 top-0"
+              initial={false}
+              animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : 8 }}
+              transition={smooth}
+              aria-hidden={i !== active}
+            >
+              <Image
+                src={`/projects/lbc/escrow-frag-${t.s}.jpg`}
+                alt={`LocalBitcoins mobile trade screen, detail: ${t.label}`}
+                width={750}
+                height={t.h}
+                sizes="(max-width: 768px) 300px, 290px"
+                className="block w-full h-auto"
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </div>
   );
 }
 
 const CHANGES = [
   {
-    title: "Escrow you can follow",
-    body: "The old flow went silent after you paid. We made escrow a visible timeline: who holds the money, what just happened, what happens next. Then we rewrote the system’s voice.",
-    visual: <EscrowVisual />,
-  },
-  {
     title: "Trust you can see",
-    body: "The offer list ranked strangers by price alone. We surfaced the signals that actually predict a safe trade, and deliberately skipped a single trust score, because a number nobody can explain doesn’t build trust.",
-    visual: <TrustVisual />,
+    body: "The offer list ranked strangers by price alone. We put the signals that actually predict a safe trade on every profile: trades completed, verification tier, feedback, typical release time. We deliberately skipped a single trust score, because a number nobody can explain doesn’t build trust.",
+    visual: (
+      <Shot
+        src="/projects/lbc/trader-profile.jpg"
+        w={1260}
+        h={1040}
+        alt="Desktop public trader profile with verification tier, trading figures and feedback"
+        label="Public trader profile, desktop"
+        sizes="(max-width: 768px) 100vw, 560px"
+      />
+    ),
   },
   {
     title: "Verification that makes sense",
-    body: "A guided flow replaced the maze. Extra checks appear only where they are genuinely required, and live status means nobody uploads their ID three times again.",
-    visual: <VerificationVisual />,
-  },
-  {
-    title: "Built for the world",
-    body: "We adapted wording, ID examples and payment methods to local reality, and stripped the jargon that left non-native speakers guessing.",
-    visual: <WorldVisual />,
-  },
-  {
-    title: "A dashboard that knows where to start",
-    body: "We regrouped the clutter into three clear homes, so the next step was always obvious on web and mobile.",
-    visual: <DashboardVisual />,
+    body: "A guided flow replaced the maze. Each tier says what it asks for and what it unlocks, status is live, and Tier 0 was removed so signup and Tier 1 became one journey. Nobody uploads their ID three times again.",
+    visual: (
+      <Shot
+        src="/projects/lbc/verification-tiers.jpg"
+        w={1260}
+        h={1150}
+        alt="Desktop verification page showing tier status, trading limits and the Tier 1 requirements"
+        label="Verifications page, Tier 2 waiting for approval"
+        sizes="(max-width: 768px) 100vw, 560px"
+      />
+    ),
   },
 ];
 
@@ -757,14 +764,32 @@ function SectionChanges() {
     <section className={section}>
       <motion.div {...reveal}>
         <Eyebrow>06 · What we changed</Eyebrow>
-        <Headline>Five decisions that moved the needle</Headline>
+        <Headline>Three decisions that moved the needle</Headline>
       </motion.div>
 
-      <div className="mt-12 flex flex-col gap-14 md:gap-20">
+      {/* Escrow leads and runs full width: it is a sequence, and three phones
+       *  side by side read as one trade in a way a single frame cannot. */}
+      <motion.div {...stagger(0, 0.04)} className="mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr] gap-3 md:gap-12 items-start">
+          <p className={`${inter} text-lg md:text-xl font-medium tracking-tight text-[#0a0a0a]`}>
+            Escrow you can follow
+          </p>
+          <p className={`${inter} text-sm md:text-base leading-relaxed text-[#0a0a0a]/70`}>
+            The old flow went silent after you paid. We made escrow a visible timeline: who holds
+            the money, what just happened, what happens next. Then we rewrote the system’s voice,
+            from “Funds pending release” to plain sentences about your money.
+          </p>
+        </div>
+        <div className="mt-8">
+          <EscrowVisual />
+        </div>
+      </motion.div>
+
+      <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-20">
         {CHANGES.map((c, i) => (
           <motion.div
             key={c.title}
-            {...stagger(i, 0.04)}
+            {...stagger(i + 1, 0.04)}
             className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr] gap-6 md:gap-12 items-start"
           >
             <div>
@@ -779,6 +804,14 @@ function SectionChanges() {
           </motion.div>
         ))}
       </div>
+
+      {/* Goals 4 and 5 from the previous section, answered in a line rather than
+       *  a block each, so the page keeps the thread without the length. */}
+      <motion.p {...reveal} className={`${inter} mt-14 max-w-3xl text-sm md:text-base leading-relaxed text-[#0a0a0a]/55`}>
+        Two more followed the same logic. We adapted wording, ID examples and payment methods to
+        local reality in every market we served, and regrouped the cluttered dashboard into three
+        clear homes, so the next step was always obvious.
+      </motion.p>
     </section>
   );
 }
@@ -1001,20 +1034,6 @@ const CLOSURE_MOVES = [
   },
 ];
 
-const FLOWS = [
-  {
-    t: "Closing mode",
-    items: ["Balance and countdown lead the dashboard", "One “Withdraw all funds” button", "Reminders at 6, 3 and 1 month, then 1 week"],
-  },
-  {
-    t: "Withdraw everything, safely",
-    items: ["“Withdraw all” selected by default", "A review step that makes you check the address", "Live status ending at “Remaining balance: 0 BTC”"],
-  },
-  {
-    t: "Wind down and leave cleanly",
-    items: ["Open trades finish under escrow", "Ads pause automatically", "Records download, then a goodbye screen"],
-  },
-];
 
 function SectionClosure() {
   const reveal = useReveal();
@@ -1050,38 +1069,15 @@ function SectionClosure() {
           { src: "/projects/lbc/scam-warning.jpg", alt: "The published “be aware” warning about scammers impersonating LocalBitcoins support", cap: "The scam warning, published alongside it." },
         ].map((img, i) => (
           <motion.figure key={img.src} {...stagger(i)}>
-            <div className="overflow-hidden rounded-3xl bg-[#eceae5]">
+            {/* Framed to 4:3 rather than shown at their native 1:1. At this column
+             *  width the copy is unreadable either way, so they read as artifacts. */}
+            <div className="overflow-hidden rounded-3xl bg-[#eceae5] p-4 md:p-5" style={{ aspectRatio: "4 / 3" }}>
               <Image src={img.src} alt={img.alt} width={1200} height={1200}
-                sizes="(max-width: 768px) 100vw, 500px" className="w-full h-auto" />
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="w-full h-full object-contain rounded-xl" />
             </div>
             <figcaption className={`${inter} mt-3 text-sm text-[#0a0a0a]/45`}>{img.cap}</figcaption>
           </motion.figure>
-        ))}
-      </div>
-
-      {/* reconstructed offboarding flows */}
-      <motion.p {...reveal} className={`${inter} mt-12 text-sm text-[#0a0a0a]/45`}>
-        The offboarding files did not survive, so these three flows are reconstructed from memory
-        and the surviving comms.
-      </motion.p>
-      <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-        {FLOWS.map((f, i) => (
-          <motion.div key={f.t} {...stagger(i)} className="rounded-3xl bg-[#eceae5] p-6">
-            <span
-              className={`${inter} inline-block rounded-full px-2.5 py-1 text-[10px] tracking-widest uppercase mb-4`}
-              style={{ backgroundColor: "rgba(0,110,185,0.1)", color: LBC }}
-            >
-              Reconstructed
-            </span>
-            <p className={`${inter} text-sm font-medium text-[#0a0a0a]`}>{f.t}</p>
-            <ul className="mt-3 flex flex-col gap-2">
-              {f.items.map((it) => (
-                <li key={it} className={`${inter} text-sm leading-relaxed text-[#0a0a0a]/60`}>
-                  {it}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
         ))}
       </div>
 
@@ -1098,13 +1094,14 @@ function SectionClosure() {
 const BEFORE_WORDS = ["risky", "complex", "outdated"];
 const AFTER_WORDS = ["clear", "secure", "in control"];
 
-function SectionOutcome() {
+function SectionClose({ closing, accent }: { closing?: string; accent: string }) {
   const reveal = useReveal();
   const reduced = useReducedMotion();
   return (
-    <section className={section}>
+    <>
+      <section className={section}>
       <motion.div {...reveal}>
-        <Eyebrow>11 · Outcome</Eyebrow>
+        <Eyebrow>11 · Outcome and what I took away</Eyebrow>
         <Headline>Words, not numbers</Headline>
         <p className={`${inter} mt-6 max-w-3xl text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
           The honest version: user language shifted, most of all around the escrow moment that used
@@ -1145,33 +1142,21 @@ function SectionOutcome() {
       <motion.p {...reveal} className={`${inter} mt-8 text-sm text-[#0a0a0a]/40`}>
         No invented metrics. The figures that would prove this did not leave the company with me.
       </motion.p>
-    </section>
-  );
-}
 
-/* -------------------------------------------------------------- 12 takeaway */
-
-function SectionTakeaway({ closing, accent }: { closing?: string; accent: string }) {
-  const reveal = useReveal();
-  return (
-    <>
-      <section className={section}>
-        <motion.div {...reveal}>
-          <Eyebrow>12 · What I took away</Eyebrow>
-          <Headline>Trust is behaviour, not decoration</Headline>
-          <div className="mt-6 max-w-3xl flex flex-col gap-5">
-            <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
-              Design can’t just look trustworthy, it has to behave that way. One verification
-              message did more for how safe someone felt than any hero image. The closure proved
-              it: the trust we built held at the moment it mattered most, when we spent it helping
-              everyone walk away.
-            </p>
-            <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
-              If I ran it back, I’d measure the escrow anxiety from day one instead of leaning on
-              interviews alone.
-            </p>
-          </div>
-        </motion.div>
+      <motion.div {...reveal} className="mt-14 max-w-3xl border-t border-black/5 pt-10 flex flex-col gap-5">
+        <p className={`${inter} text-lg md:text-xl font-medium tracking-tight text-[#0a0a0a]`}>
+          Trust is behaviour, not decoration.
+        </p>
+        <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
+          Design can’t just look trustworthy, it has to behave that way. One verification message
+          did more for how safe someone felt than any hero image. The closure proved it: the trust
+          we built held at the moment it mattered most, when we spent it helping everyone walk away.
+        </p>
+        <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
+          If I ran it back, I’d measure the escrow anxiety from day one instead of leaning on
+          interviews alone.
+        </p>
+      </motion.div>
       </section>
 
       {closing && (
@@ -1209,6 +1194,7 @@ function SectionTakeaway({ closing, accent }: { closing?: string; accent: string
   );
 }
 
+
 export default function LocalBitcoinsBody({
   closing,
   accent,
@@ -1228,8 +1214,7 @@ export default function LocalBitcoinsBody({
       <SectionBrand />
       <SectionTesting />
       <SectionClosure />
-      <SectionOutcome />
-      <SectionTakeaway closing={closing} accent={accent} />
+      <SectionClose closing={closing} accent={accent} />
     </>
   );
 }

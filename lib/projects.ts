@@ -55,9 +55,12 @@ export interface Project {
   customBody?: "localbitcoins";
   /** Rich content sections shown between Process and Solution. */
   content?: ContentBlock[];
+  /** Kept in the file but not published: no homepage card and no page, so the
+   *  slug 404s. For entries whose copy is not real yet. */
+  draft?: boolean;
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "localbitcoins",
     title: "LocalBitcoins",
@@ -129,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fintech-platform",
+    draft: true,
     title: "ListoBite",
     category: "Product Design / Fintech",
     description:
@@ -162,6 +166,7 @@ export const projects: Project[] = [
   },
   {
     slug: "design-system",
+    draft: true,
     title: "Nucleus DS",
     category: "Design Systems / Enterprise",
     description:
@@ -195,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brand-campaign",
+    draft: true,
     title: "Pulse Campaign",
     category: "Marketing Design / Brand",
     description:
@@ -228,6 +234,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecommerce-redesign",
+    draft: true,
     title: "Folio Market",
     category: "UX Design / E-Commerce",
     description:
@@ -260,3 +267,6 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Only what is real goes on the site. */
+export const projects: Project[] = allProjects.filter((p) => !p.draft);

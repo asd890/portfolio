@@ -91,7 +91,7 @@ function Acts({ acts }: { acts: Act[] }) {
       {acts.map((act) => (
         <section
           key={act.label}
-          className="mx-auto max-w-5xl px-6 py-16 md:py-24 border-t border-black/5"
+          className="mx-auto max-w-5xl px-6 py-14 md:py-20 border-t border-black/5"
         >
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <Eyebrow>{act.label}</Eyebrow>
@@ -345,7 +345,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           className="absolute inset-0 z-20 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.08) 100%)",
+              "linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.20) 42%, rgba(0,0,0,0) 100%)",
           }}
         />
 
@@ -431,7 +431,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         <>
         {/* The premise — the thesis paragraph on a story-first page, else the challenge */}
         {(project.thesis || project.problem) && (
-          <section className="mx-auto max-w-5xl px-6 py-16 md:py-24 border-t border-black/5">
+          <section className="mx-auto max-w-5xl px-6 py-14 md:py-20 border-t border-black/5">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
               <Eyebrow>{project.thesis ? "The real problem" : "The challenge"}</Eyebrow>
             </motion.div>
@@ -453,7 +453,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
         {/* Process */}
         {project.process && project.process.length > 0 && (
-          <section className="mx-auto max-w-5xl px-6 py-16 md:py-24 border-t border-black/5">
+          <section className="mx-auto max-w-5xl px-6 py-14 md:py-20 border-t border-black/5">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
               <Eyebrow>Process</Eyebrow>
             </motion.div>
