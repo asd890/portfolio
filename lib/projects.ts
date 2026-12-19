@@ -52,12 +52,15 @@ export interface Project {
   closing?: string;
   /** Opts this project out of the generic body in favour of a bespoke component.
    *  ProjectDetail keeps the hero, meta grid and footer either way. */
-  customBody?: "localbitcoins";
+  customBody?: "localbitcoins" | "nibnote";
   /** Rich content sections shown between Process and Solution. */
   content?: ContentBlock[];
   /** Kept in the file but not published: no homepage card and no page, so the
    *  slug 404s. For entries whose copy is not real yet. */
   draft?: boolean;
+  /** Being written: shown by `next dev` so it can be reviewed locally, left out
+   *  of production builds until the copy is approved. */
+  wip?: boolean;
 }
 
 const allProjects: Project[] = [
@@ -129,6 +132,26 @@ const allProjects: Project[] = [
           "Identity in the wild. The system stretched from product UI to campaign.",
       },
     ],
+  },
+  {
+    slug: "nibnote",
+    wip: true,
+    title: "Nibnote",
+    category: "Product Design · Build Direction",
+    description: "One notebook for the iPad and every browser, designed by spec and built in four days.",
+    fullDescription:
+      "A note app for handwriting on the iPad and carrying on in any browser, including a locked-down Windows laptop. I made every product decision and directed an AI that wrote the code, which turned the project into a study of what design becomes when building is nearly free.",
+    year: "2026",
+    role: "Product design, art direction and build direction",
+    timeline: "4 days to v1, ongoing",
+    team: "Me, with AI writing the code",
+    tools: ["SwiftUI", "React", "Supabase", "Claude Code"],
+    industry: "Productivity / Note-taking",
+    accentColor: "#1b2a4a",
+    image: "/projects/nibnote/thumb.jpg",
+    heroImage: "/projects/nibnote/hero2.jpg",
+    customBody: "nibnote",
+    closing: "When implementation costs almost nothing, judgment becomes the constraint.",
   },
   {
     slug: "fintech-platform",
@@ -269,4 +292,6 @@ const allProjects: Project[] = [
 ];
 
 /** Only what is real goes on the site. */
-export const projects: Project[] = allProjects.filter((p) => !p.draft);
+export const projects: Project[] = allProjects.filter(
+  (p) => !p.draft && (!p.wip || process.env.NODE_ENV === "development"),
+);

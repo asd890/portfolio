@@ -7,6 +7,7 @@ import Link from "next/link";
 import V2Nav from "@/components/v2/V2Nav";
 import V2Contact from "@/components/v2/V2Contact";
 import LocalBitcoinsBody from "@/components/case-studies/LocalBitcoinsBody";
+import NibnoteBody from "@/components/case-studies/NibnoteBody";
 import type { Project, ContentBlock, Act } from "@/lib/projects";
 import { getContrastColor } from "@/lib/colorUtils";
 
@@ -427,6 +428,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
       {project.customBody === "localbitcoins" ? (
         <LocalBitcoinsBody closing={project.closing} accent={accent} />
+      ) : project.customBody === "nibnote" ? (
+        <NibnoteBody closing={project.closing} />
       ) : (
         <>
         {/* The premise — the thesis paragraph on a story-first page, else the challenge */}
