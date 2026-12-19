@@ -48,6 +48,9 @@ export interface Project {
   thesis?: string;
   /** Story-first structure. When present it replaces problem/process/solution/outcomes. */
   acts?: Act[];
+  /** One line shown above this project when another page links on to it. It must
+   *  make sense whichever project the reader comes from. */
+  nextLead?: string;
   /** Closing line shown in the accent card. */
   closing?: string;
   /** Opts this project out of the generic body in favour of a bespoke component.
@@ -89,6 +92,7 @@ const allProjects: Project[] = [
     },
     images: ["/projects/lbcbanner2.jpg", "/projects/lbcBanner2.png"],
     customBody: "localbitcoins",
+    nextLead: "Next, a product with strangers in 190+ countries.",
     thesis:
       "LocalBitcoins was never really a trading product. It was a machine for getting two strangers, who had every reason to distrust each other, to swap money that could never be un-swapped. My job was to design that trust. And then, in 2023, to help everyone walk away from it safely.",
     acts: [
@@ -138,7 +142,7 @@ const allProjects: Project[] = [
     wip: true,
     title: "Nibnote",
     category: "Product Design · Build Direction",
-    description: "A note app I built for myself, until I heard students describe the same problem.",
+    description: "A note app I built for myself, until a medical student described the same problem.",
     fullDescription:
       "Nibnote is for sketching and writing on an iPad and carrying on in any browser, even on a Windows laptop where you cannot install anything. I designed the first version around my own problem. Then I talked to people, and found out who else has it.",
     year: "2026",
@@ -151,6 +155,7 @@ const allProjects: Project[] = [
     image: "/projects/nibnote/thumb7.jpg",
     heroImage: "/projects/nibnote/hero10.jpg",
     customBody: "nibnote",
+    nextLead: "Next, a product that started with one user: me.",
     closing: "Building it took four days. Finding out who it was for took talking to people.",
   },
   {

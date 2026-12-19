@@ -80,6 +80,49 @@ function Chips({ project }: { project: Project }) {
   );
 }
 
+/** Image and text side by side. Used for the first project, and for a second one
+ *  that would otherwise sit alone in half a row. */
+function WideCard({ project, label, eager = false }: { project: Project; label?: string; eager?: boolean }) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className="block rounded-3xl bg-[#eceae5] p-3 cursor-none md:grid md:grid-cols-2 md:gap-2 md:items-stretch"
+    >
+      <CardImage project={project} eager={eager} ratio="3 / 2" sizes="(max-width: 768px) 100vw, 600px" />
+
+      {/* Meta beside the image on desktop */}
+      <div className="flex flex-col justify-between px-2.5 pt-4 pb-2 md:px-7 md:py-6">
+        <div>
+          {label && (
+            <span className="font-[family-name:var(--font-inter)] text-[11px] tracking-widest uppercase text-[#0a0a0a]/35">
+              {label}
+            </span>
+          )}
+          <h3
+            className="font-[family-name:var(--font-inter)] font-semibold tracking-tight text-[#0a0a0a] mt-3"
+            style={{ fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.12 }}
+          >
+            {project.title}
+          </h3>
+          <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/60 mt-3 leading-relaxed max-w-md">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <Chips project={project} />
+          <span
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-[family-name:var(--font-inter)] text-sm font-medium"
+            style={{ color: ACCENT }}
+          >
+            View project <span className="leading-none">→</span>
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function V2Projects() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
@@ -99,7 +142,7 @@ export default function V2Projects() {
           Selected projects
         </h2>
         <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/45 mt-2 max-w-sm leading-relaxed">
-          Explore my selected projects, showcasing my dedication to thoughtful, user-centred design.
+          I look for the moment where people get stuck or worried, and design for that.
         </p>
       </motion.div>
 
@@ -110,44 +153,11 @@ export default function V2Projects() {
         transition={{ duration: 0.7, ease, delay: 0.1 }}
         className="mb-5"
       >
-        <Link
-          href={`/projects/${featured.slug}`}
-          className="block rounded-3xl bg-[#eceae5] p-3 cursor-none md:grid md:grid-cols-2 md:gap-2 md:items-stretch"
-        >
-          <CardImage project={featured} eager ratio="3 / 2" sizes="(max-width: 768px) 100vw, 600px" />
-
-          {/* Meta beside the image on desktop */}
-          <div className="flex flex-col justify-between px-2.5 pt-4 pb-2 md:px-7 md:py-6">
-            <div>
-              <span className="font-[family-name:var(--font-inter)] text-[11px] tracking-widest uppercase text-[#0a0a0a]/35">
-                Featured
-              </span>
-              <h3
-                className="font-[family-name:var(--font-inter)] font-semibold tracking-tight text-[#0a0a0a] mt-3"
-                style={{ fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.12 }}
-              >
-                {featured.title}
-              </h3>
-              <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/60 mt-3 leading-relaxed max-w-md">
-                {featured.description}
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <Chips project={featured} />
-              <span
-                className="flex items-center gap-1.5 font-[family-name:var(--font-inter)] text-sm font-medium"
-                style={{ color: ACCENT }}
-              >
-                View project <span className="leading-none">→</span>
-              </span>
-            </div>
-          </div>
-        </Link>
+        <WideCard project={featured} label="Featured" eager />
       </motion.div>
 
       {/* Remaining projects grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className={`grid grid-cols-1 gap-5 ${rest.length > 1 ? "md:grid-cols-2" : ""}`}>
         {rest.map((p, i) => (
           <motion.div
             key={p.slug}
@@ -155,22 +165,26 @@ export default function V2Projects() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease, delay: 0.2 + i * 0.08 }}
           >
-            <Link
-              href={`/projects/${p.slug}`}
-              className="block rounded-3xl bg-[#eceae5] p-3 cursor-none"
-            >
-              <CardImage project={p} eager={false} />
-
-              <div className="px-1.5 pt-4 pb-2">
-                <div className="mb-3">
-                  <Chips project={p} />
+            {rest.length === 1 ? (
+              <WideCard project={p} label={p.category} />
+            ) : (
+              <Link
+                href={`/projects/${p.slug}`}
+                className="block rounded-3xl bg-[#eceae5] p-3 cursor-none"
+              >
+                <CardImage project={p} eager={false} />
+  
+                <div className="px-1.5 pt-4 pb-2">
+                  <div className="mb-3">
+                    <Chips project={p} />
+                  </div>
+                  <h3 className="font-[family-name:var(--font-inter)] text-[17px] leading-snug tracking-tight text-[#0a0a0a]">
+                    <span className="font-semibold">{p.title}:</span>{" "}
+                    <span className="text-[#0a0a0a]/70">{p.description}</span>
+                  </h3>
                 </div>
-                <h3 className="font-[family-name:var(--font-inter)] text-[17px] leading-snug tracking-tight text-[#0a0a0a]">
-                  <span className="font-semibold">{p.title}:</span>{" "}
-                  <span className="text-[#0a0a0a]/70">{p.description}</span>
-                </h3>
-              </div>
-            </Link>
+              </Link>
+              )}
           </motion.div>
         ))}
       </div>

@@ -15,5 +15,8 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  return <ProjectDetail project={project} />;
+  // The next project in homepage order, looping round. None while only one is live.
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+
+  return <ProjectDetail project={project} next={next === project ? undefined : next} />;
 }

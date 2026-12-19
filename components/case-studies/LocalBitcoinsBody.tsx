@@ -104,12 +104,12 @@ function SectionSetup() {
     <section className={section}>
       <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16">
         <motion.div {...reveal}>
-          <Eyebrow>01 · The setup</Eyebrow>
+          <Eyebrow>01 · Act 1 · The redesign</Eyebrow>
           <Headline>Never really a trading product</Headline>
           <p className={`${inter} mt-6 text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
             It was a machine for getting two strangers to swap money that could never be
-            un-swapped. Millions used it, but by 2021 it no longer behaved like something you’d
-            trust with your savings, and shinier competitors were taking the users who left.
+            un-swapped. Millions used it, but by the time I joined it no longer behaved like something
+            you’d trust with your savings, and shinier competitors were taking the users who left.
           </p>
         </motion.div>
 
@@ -494,12 +494,13 @@ function AnxietyChart() {
   );
 }
 
+/* Each finding sits next to the goal it became, so neither has to be repeated. */
 const FINDINGS = [
-  { n: "1", title: "Outdated = unsafe", body: "People judged reliability by looks." },
-  { n: "2", title: "Panic peaks at payment", body: "Anxiety the second money left their hands." },
-  { n: "3", title: "KYC felt like bureaucracy", body: "Long, repetitive, worst in stricter markets." },
-  { n: "4", title: "The world was an afterthought", body: "Jargon, unfamiliar ID examples, missing payment methods." },
-  { n: "5", title: "Nowhere to start", body: "The dashboard was “cluttered.”" },
+  { title: "Outdated = unsafe", body: "People judged reliability by looks.", goal: "Make safety ", em: "visible", rest: ", not implied" },
+  { title: "Panic peaks at payment", body: "Anxiety the second money left their hands.", goal: "Make escrow something you can ", em: "follow", rest: ", step by step" },
+  { title: "KYC felt like bureaucracy", body: "Long, repetitive, worst in stricter markets.", goal: "Ask only for ", em: "what’s needed, when it’s needed", rest: "" },
+  { title: "The world was an afterthought", body: "Jargon, unfamiliar ID examples, missing payment methods.", goal: "Design for ", em: "190 countries", rest: ", not one" },
+  { title: "Nowhere to start", body: "The dashboard was “cluttered.”", goal: "Always make the ", em: "next step obvious", rest: "" },
 ];
 
 function SectionLearned() {
@@ -521,56 +522,28 @@ function SectionLearned() {
         <AnxietyChart />
       </motion.div>
 
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <motion.h3 {...reveal} className={`${inter} mt-14 text-xl md:text-2xl font-medium tracking-tight text-[#0a0a0a]`}>
+        Five findings, and the goal each one became
+      </motion.h3>
+      <div className="mt-6">
         {FINDINGS.map((f, i) => (
-          <motion.div key={f.n} {...stagger(i)} className="rounded-3xl bg-[#eceae5] p-6">
-            <p className={`${inter} font-semibold text-lg leading-none`} style={{ color: ACCENT }}>
-              {f.n}
-            </p>
-            <p className={`${inter} mt-4 text-sm font-medium text-[#0a0a0a] leading-snug`}>
-              {f.title}
-            </p>
-            <p className={`${inter} mt-2 text-sm leading-relaxed text-[#0a0a0a]/60`}>{f.body}</p>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ 05 goals */
-
-const GOALS = [
-  { found: "Outdated = unsafe", goal: "Make safety ", em: "visible", rest: ", not implied" },
-  { found: "Panic at payment", goal: "Make escrow something you can ", em: "follow", rest: ", step by step" },
-  { found: "KYC feels like bureaucracy", goal: "Ask only for ", em: "what’s needed, when it’s needed", rest: "" },
-  { found: "Built for Europe", goal: "Design for ", em: "190 countries", rest: ", not one" },
-  { found: "Cluttered dashboard", goal: "Always make the ", em: "next step obvious", rest: "" },
-];
-
-function SectionGoals() {
-  const reveal = useReveal();
-  const stagger = useStagger();
-  return (
-    <section className={section}>
-      <motion.div {...reveal}>
-        <Eyebrow>05 · What we set out to do</Eyebrow>
-        <Headline>Each finding became a goal</Headline>
-      </motion.div>
-
-      <div className="mt-10">
-        {GOALS.map((g, i) => (
           <motion.div
-            key={g.found}
+            key={f.title}
             {...stagger(i, 0.06)}
-            className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.4fr] gap-2 md:gap-6 items-baseline py-5 border-t border-black/5"
+            className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.2fr] gap-3 md:gap-8 items-baseline py-5 border-t border-black/5"
           >
-            <p className={`${inter} text-sm md:text-base text-[#0a0a0a]/45`}>{g.found}</p>
-            <span className={`${inter} hidden md:block text-sm`} style={{ color: LBC }}>→</span>
+            <div>
+              <p className={`${inter} text-base font-medium text-[#0a0a0a]`}>
+                <span className="mr-3 tabular-nums" style={{ color: ACCENT }}>{i + 1}</span>
+                {f.title}
+              </p>
+              <p className={`${inter} mt-1 text-sm leading-relaxed text-[#0a0a0a]/60`}>{f.body}</p>
+            </div>
+            <span className={`${inter} hidden md:block text-sm`} style={{ color: LBC }} aria-hidden="true">→</span>
             <p className={`${inter} text-base md:text-lg text-[#0a0a0a]/85`}>
-              {g.goal}
-              <span style={{ color: LBC }}>{g.em}</span>
-              {g.rest}
+              {f.goal}
+              <span style={{ color: LBC }}>{f.em}</span>
+              {f.rest}
             </p>
           </motion.div>
         ))}
@@ -579,7 +552,7 @@ function SectionGoals() {
   );
 }
 
-/* ---------------------------------------------------------------- 06 changes */
+/* ---------------------------------------------------------------- 05 changes */
 
 /* Real screens from the Figma files, not redrawn. Crops stop above the footer and
  * long scrolls so each frame shows one idea. */
@@ -766,8 +739,8 @@ function SectionChanges() {
   return (
     <section className={section}>
       <motion.div {...reveal}>
-        <Eyebrow>06 · What we changed</Eyebrow>
-        <Headline>Three decisions that moved the needle</Headline>
+        <Eyebrow>05 · What we changed</Eyebrow>
+        <Headline>Three decisions that made trust visible</Headline>
       </motion.div>
 
       {/* Escrow leads and runs full width: it is a sequence, and three phones
@@ -808,12 +781,57 @@ function SectionChanges() {
         ))}
       </div>
 
-      {/* Goals 4 and 5 from the previous section, answered in a line rather than
+      {/* Findings 4 and 5 from the previous section, answered in a line rather than
        *  a block each, so the page keeps the thread without the length. */}
       <motion.p {...reveal} className={`${inter} mt-14 max-w-3xl text-sm md:text-base leading-relaxed text-[#0a0a0a]/55`}>
         Two more followed the same logic. We adapted wording, ID examples and payment methods to
         local reality in every market we served, and regrouped the cluttered dashboard into three
         clear homes, so the next step was always obvious.
+      </motion.p>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------- 06 testing */
+
+function SectionTesting() {
+  const reveal = useReveal();
+  return (
+    <section className={section}>
+      <motion.div {...reveal}>
+        <Eyebrow>06 · What testing changed</Eyebrow>
+        <Headline>The escrow timeline was too honest</Headline>
+      </motion.div>
+
+      <motion.div {...reveal} className="mt-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 md:gap-8 items-center">
+        <div className="rounded-3xl bg-[#eceae5] p-6">
+          <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
+            First version
+          </p>
+          <div className="flex flex-col gap-2">
+            {["Offer accepted", "Payment window opened", "Buyer marked as paid", "Awaiting seller confirmation", "Escrow release queued", "Bitcoin released"].map((r) => (
+              <p key={r} className={`${inter} text-xs text-[#0a0a0a]/45`}>{r}</p>
+            ))}
+          </div>
+        </div>
+
+        <p className={`${inter} text-center text-sm`} style={{ color: LBC }}>→</p>
+
+        <div className="rounded-3xl bg-[#eceae5] p-6">
+          <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
+            After testing
+          </p>
+          <div className="flex flex-col gap-3">
+            <p className={`${inter} text-sm text-[#0a0a0a]/85`}>Where’s my money?</p>
+            <p className={`${inter} text-sm text-[#0a0a0a]/85`}>What happens next?</p>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.p {...reveal} className={`${inter} mt-6 max-w-3xl text-base leading-relaxed text-[#0a0a0a]/70`}>
+        We assumed more detail would mean more reassurance. Testers skimmed the full timeline and
+        still felt anxious, because it answered questions they weren’t asking. Cutting it to the
+        only two that mattered did more for confidence than any amount of completeness.
       </motion.p>
     </section>
   );
@@ -876,7 +894,7 @@ function SectionSystem() {
 
       <motion.p {...reveal} className={`${inter} mt-6 text-sm text-[#0a0a0a]/45`}>
         Built for this product’s problems, not borrowed from a generic kit. Designed and maintained
-        by me, 2021–2022.
+        by me.
       </motion.p>
     </section>
   );
@@ -929,52 +947,7 @@ function SectionBrand() {
   );
 }
 
-/* --------------------------------------------------------------- 09 testing */
-
-function SectionTesting() {
-  const reveal = useReveal();
-  return (
-    <section className={section}>
-      <motion.div {...reveal}>
-        <Eyebrow>09 · What testing changed</Eyebrow>
-        <Headline>The escrow timeline was too honest</Headline>
-      </motion.div>
-
-      <motion.div {...reveal} className="mt-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 md:gap-8 items-center">
-        <div className="rounded-3xl bg-[#eceae5] p-6">
-          <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
-            First version
-          </p>
-          <div className="flex flex-col gap-2">
-            {["Offer accepted", "Payment window opened", "Buyer marked as paid", "Awaiting seller confirmation", "Escrow release queued", "Bitcoin released"].map((r) => (
-              <p key={r} className={`${inter} text-xs text-[#0a0a0a]/45`}>{r}</p>
-            ))}
-          </div>
-        </div>
-
-        <p className={`${inter} text-center text-sm`} style={{ color: LBC }}>→</p>
-
-        <div className="rounded-3xl bg-[#eceae5] p-6">
-          <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-4`}>
-            After testing
-          </p>
-          <div className="flex flex-col gap-3">
-            <p className={`${inter} text-sm text-[#0a0a0a]/85`}>Where’s my money?</p>
-            <p className={`${inter} text-sm text-[#0a0a0a]/85`}>What happens next?</p>
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.p {...reveal} className={`${inter} mt-6 max-w-3xl text-base leading-relaxed text-[#0a0a0a]/70`}>
-        We assumed more detail would mean more reassurance. Testers skimmed the full timeline and
-        still felt anxious, because it answered questions they weren’t asking. Cutting it to the
-        only two that mattered did more for confidence than any amount of completeness.
-      </motion.p>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------- 10 closure */
+/* --------------------------------------------------------------- 09 closure */
 
 const SWITCHES = [
   { label: "New signups", stays: false },
@@ -1044,11 +1017,11 @@ function SectionClosure() {
   return (
     <section className={section}>
       <motion.div {...reveal}>
-        <Eyebrow>10 · Act 2 · The hardest brief</Eyebrow>
+        <Eyebrow>09 · Act 2 · The hardest brief</Eyebrow>
         <Headline>Closing down, while still holding people’s money</Headline>
         <p className={`${inter} mt-6 max-w-3xl text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
-          In February 2023 LocalBitcoins announced it would close. After years of earning trust,
-          this was the final exam: tell the truth early without setting off a panic, get everyone’s
+          In February 2023 LocalBitcoins announced it would close. Everything we had done to make it
+          feel safe now faced its final exam: tell the truth early without setting off a panic, get everyone’s
           funds out before the deadlines, and keep the brand’s trust intact to the very last click.
         </p>
       </motion.div>
@@ -1092,7 +1065,7 @@ function SectionClosure() {
   );
 }
 
-/* --------------------------------------------------------------- 11 outcome */
+/* --------------------------------------------------------------- 10 outcome */
 
 const BEFORE_WORDS = ["risky", "complex", "outdated"];
 const AFTER_WORDS = ["clear", "secure", "in control"];
@@ -1104,10 +1077,10 @@ function SectionClose({ closing, accent }: { closing?: string; accent: string })
     <>
       <section className={section}>
       <motion.div {...reveal}>
-        <Eyebrow>11 · Outcome and what I took away</Eyebrow>
+        <Eyebrow>10 · Outcome and what I took away</Eyebrow>
         <Headline>Words, not numbers</Headline>
         <p className={`${inter} mt-6 max-w-3xl text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
-          The honest version: user language shifted, most of all around the escrow moment that used
+          The way people talked about the product changed, most of all around the escrow moment that used
           to be the low point of the journey. And the wind-down was orderly, with people moving
           funds out without confusion.
         </p>
@@ -1143,7 +1116,7 @@ function SectionClose({ closing, accent }: { closing?: string; accent: string })
       </div>
 
       <motion.p {...reveal} className={`${inter} mt-8 text-sm text-[#0a0a0a]/40`}>
-        No invented metrics. The figures that would prove this did not leave the company with me.
+        The figures stayed with the company, so I describe what changed instead of guessing at numbers.
       </motion.p>
 
       <motion.div {...reveal} className="mt-14 max-w-3xl border-t border-black/5 pt-10 flex flex-col gap-5">
@@ -1151,9 +1124,9 @@ function SectionClose({ closing, accent }: { closing?: string; accent: string })
           Trust is behaviour, not decoration.
         </p>
         <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
-          Design can’t just look trustworthy, it has to behave that way. One verification message
-          did more for how safe someone felt than any hero image. The closure proved it: the trust
-          we built held at the moment it mattered most, when we spent it helping everyone walk away.
+          Design can’t just look trustworthy, it has to behave that way. One clear
+          message while your money is in escrow can do more than any hero image. The closure asked
+          the most of it: we spent the trust we had built on helping everyone walk away.
         </p>
         <p className={`${inter} text-base md:text-lg leading-relaxed text-[#0a0a0a]/75`}>
           If I ran it back, I’d measure the escrow anxiety from day one instead of leaning on
@@ -1211,11 +1184,10 @@ export default function LocalBitcoinsBody({
       <SectionProblem />
       <SectionListening />
       <SectionLearned />
-      <SectionGoals />
       <SectionChanges />
+      <SectionTesting />
       <SectionSystem />
       <SectionBrand />
-      <SectionTesting />
       <SectionClosure />
       <SectionClose closing={closing} accent={accent} />
     </>

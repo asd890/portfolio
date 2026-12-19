@@ -294,7 +294,7 @@ function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
   );
 }
 
-export default function ProjectDetail({ project }: { project: Project }) {
+export default function ProjectDetail({ project, next }: { project: Project; next?: Project }) {
   const heroRef = useRef<HTMLDivElement>(null);
   const accent = project.accentColor ?? "#888888";
   const textColor = getContrastColor(accent);
@@ -576,11 +576,59 @@ export default function ProjectDetail({ project }: { project: Project }) {
       </section>
       )}
 
-      {/* Back to work */}
+      {/* On to the next project, or back to the list while there is only one */}
       <section className="mx-auto max-w-5xl px-6 pb-8 md:pb-16 pt-14 md:pt-16 border-t border-black/5">
-        <p className="font-[family-name:var(--font-inter)] text-xs tracking-widest uppercase text-[#0a0a0a]/35 mb-4">
-          Next
-        </p>
+        {next ? (
+          <>
+            <Link
+              href={`/projects/${next.slug}`}
+              className="group grid grid-cols-1 md:grid-cols-2 gap-2 items-stretch rounded-3xl bg-[#eceae5] p-3 cursor-none"
+            >
+              <div
+                className="relative overflow-hidden rounded-2xl"
+                style={{ aspectRatio: "3 / 2", backgroundColor: next.accentColor }}
+              >
+                {next.image && (
+                  <Image
+                    src={next.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className="object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.04]"
+                  />
+                )}
+              </div>
+              <div className="flex flex-col justify-between gap-6 px-2.5 pt-4 pb-2 md:px-7 md:py-6">
+                <div>
+                  <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/60">
+                    {next.nextLead ?? "Next project"}
+                  </p>
+                  <p
+                    className="font-[family-name:var(--font-inter)] font-semibold tracking-tight text-[#0a0a0a] mt-3"
+                    style={{ fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.12 }}
+                  >
+                    {next.title}
+                  </p>
+                  <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/60 mt-3 leading-relaxed max-w-md">
+                    {next.description}
+                  </p>
+                </div>
+                <span
+                  className="font-[family-name:var(--font-inter)] text-sm font-medium"
+                  style={{ color: ACCENT }}
+                >
+                  Read the case study <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </Link>
+            <Link
+              href="/#work"
+              className="mt-6 inline-block font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/60 underline underline-offset-4 cursor-none"
+            >
+              Back to all work
+            </Link>
+          </>
+        ) : (
         <Link
           href="/#work"
           className="group inline-flex items-center gap-3 rounded-full px-6 py-3 font-[family-name:var(--font-inter)] text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.02] cursor-none"
@@ -589,6 +637,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           Back to all work
           <span className="leading-none transition-transform group-hover:translate-x-0.5">→</span>
         </Link>
+        )}
       </section>
 
       <V2Contact />

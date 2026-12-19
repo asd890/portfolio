@@ -147,20 +147,32 @@ function SectionWhy() {
         <motion.div {...reveal} className="flex flex-col gap-5">
           <p className={body}>
             I think with a pencil. My notes start on the iPad, as handwriting and sketches, and then
-            I need them at work, on a Windows laptop where I cannot install anything. The apps I
-            had tried made me pick a side: good with a Pencil but tied to Apple, or in the
-            browser with handwriting as an afterthought.
+            I need them at work, on a Windows laptop where I cannot install anything.
           </p>
           <p className={body}>
-            OneNote was the obvious answer, because it opens in a browser. But sketching in it felt
-            laggy, and it gave me few options for pressure and sensitivity.
+            Apps that sync across devices already existed, but each one fell short. When I tried
+            Goodnotes, my iPad notes did not carry over to Windows, even on the Pro plan. OneNote
+            opens in a browser, but sketching in it felt laggy, and it gave me few options for
+            pressure and sensitivity.
           </p>
           <p className={body}>
             So the brief was personal: write on the iPad, open the same page in any browser, and keep
-            working on it there. I did not know yet whether anyone else needed that.
+            working on it there. Free, with no ads and no trackers. I did not know yet whether anyone
+            else needed that.
           </p>
         </motion.div>
-        <motion.div {...reveal} className="rounded-3xl bg-[#eceae5] p-6 md:p-8 self-start">
+        <div className="flex flex-col gap-8 self-start">
+        {/* Ahmed's own words, from the note he wrote before the project began. */}
+        <motion.figure {...reveal} className="border-l-2 pl-5 md:pl-6" style={{ borderColor: CORAL }}>
+          <blockquote className={`${inter} text-lg md:text-xl font-medium leading-snug tracking-tight`} style={{ color: NAVY }}>
+            “Applications that provide cross-platform syncing are quite limited in what kind of
+            functionality they provide.”
+          </blockquote>
+          <figcaption className={`${inter} mt-3 text-sm text-[#0a0a0a]/50`}>
+            From my problem statement, written before I started
+          </figcaption>
+        </motion.figure>
+        <motion.div {...reveal} className="rounded-3xl bg-[#eceae5] p-6 md:p-8">
           <p className={`${inter} text-[10px] tracking-widest uppercase text-[#0a0a0a]/40 mb-4`}>
             How it was built
           </p>
@@ -173,6 +185,7 @@ function SectionWhy() {
             push back. The loop was minutes instead of sprints.
           </p>
         </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -265,7 +278,7 @@ const CONCLUSIONS = [
     t: "A sketch is part of the note",
     b: "For someone studying medicine, the drawing is the study material. Keeping it in a second app is more work, and can mean one more thing to pay for.",
     from: ["Drawing", "Subscriptions"],
-    so: "Replace an app, do not add one. Text and ink already share a page, but a pencil for shading is missing.",
+    so: "Replace an app, do not add one, and keep it free. Text and ink already share a page, but a pencil for shading is missing.",
   },
   {
     t: "Different life, same two devices",
@@ -618,8 +631,11 @@ function SectionNext() {
       </motion.div>
       <motion.p {...reveal} className={`${body} mt-8 max-w-3xl`}>
         Before building any of it, I want to watch a few students sketch on the iPad, then find and
-        finish that page on a Windows laptop. If they reach for export, I have not solved it. Next
-        time, the conversations come before the first version.
+        finish that page on a Windows laptop. If they reach for export, I have not solved it.
+      </motion.p>
+      <motion.p {...reveal} className={`${body} mt-5 max-w-3xl`}>
+        At LocalBitcoins, fifty interviews came before the redesign. Here the conversations came
+        second, and they still changed the plan. Next time, they come first.
       </motion.p>
     </section>
   );
