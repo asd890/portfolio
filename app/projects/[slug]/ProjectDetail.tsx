@@ -62,7 +62,7 @@ function HeroVideo({
   // Reduced motion gets the still and never downloads the video at all.
   if (reduced) {
     return (
-      <Image src={poster} alt={title} fill className="object-cover" priority sizes="100vw" />
+      <Image src={poster} alt={title} fill className="object-cover" priority sizes="max(100vw, 178vh)" />
     );
   }
 
@@ -326,7 +326,15 @@ export default function ProjectDetail({ project }: { project: Project }) {
           {project.heroVideo ? (
             <HeroVideo video={project.heroVideo} title={project.title} />
           ) : heroSrc ? (
-            <Image src={heroSrc} alt={project.title} fill className="object-cover" priority sizes="100vw" />
+            <Image
+              src={heroSrc}
+              alt={project.title}
+              fill
+              className="object-cover"
+              priority
+              quality={90}
+              sizes="max(112vw, 200vh)"
+            />
           ) : (
             <div className="absolute inset-0" style={{ backgroundColor: accent }} />
           )}

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
 /* LocalBitcoins case study, sections 01-04.
  *
@@ -30,12 +31,18 @@ const fadeUp = {
 const inter = "font-[family-name:var(--font-inter)]";
 const section = "mx-auto max-w-5xl px-6 py-14 md:py-20 border-t border-black/5";
 
-/* Reveals are withheld entirely under prefers-reduced-motion rather than shortened,
- * so a reduced-motion reader gets the finished layout with nothing animating in. */
+/* Under prefers-reduced-motion everything is put in place at once, with no
+ * movement or fade. */
+const shown = {
+  initial: "hidden" as const,
+  animate: "visible" as const,
+  variants: { hidden: { opacity: 0 }, visible: { opacity: 1, y: 0, transition: { duration: 0 } } },
+};
+
 function useReveal() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   return reduced
-    ? {}
+    ? shown
     : {
         initial: "hidden" as const,
         whileInView: "visible" as const,
@@ -45,21 +52,17 @@ function useReveal() {
 }
 
 function useStagger() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   return (i: number, step = 0.08) =>
     reduced
-      ? {}
+      ? shown
       : {
           initial: "hidden" as const,
           whileInView: "visible" as const,
           viewport: { once: true, margin: "-8%" },
           variants: {
             hidden: { opacity: 0, y: 24 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.65, delay: i * step, ease },
-            },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.65, delay: i * step, ease } },
           },
         };
 }
@@ -187,7 +190,7 @@ const STATS = [
  * most of why it reads as dated, so it opens full size instead of being squinted at. */
 function ExpandableMap() {
   const [open, setOpen] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
 
   useEffect(() => {
     if (!open) return;
@@ -369,7 +372,7 @@ function wrap(text: string, maxChars: number) {
 }
 
 function AnxietyChart() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const d = splinePath(VALUES.map((v, i) => ({ x: px(i), y: py(v) })));
 
   return (
@@ -622,7 +625,7 @@ const TALLEST = Math.max(...TRADE_STEPS.map((t) => t.h));
  * pauses on hover, any step can be clicked, and reduced motion gets a still card
  * that changes only when a step is chosen. */
 function EscrowVisual() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const [active, setActive] = useState(0);
@@ -982,7 +985,7 @@ const SWITCHES = [
 ];
 
 function SwitchBoard() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   return (
     <div className="rounded-3xl bg-[#eceae5] p-6 md:p-8 flex flex-col gap-3">
       {SWITCHES.map((s, i) => (
@@ -1096,7 +1099,7 @@ const AFTER_WORDS = ["clear", "secure", "in control"];
 
 function SectionClose({ closing, accent }: { closing?: string; accent: string }) {
   const reveal = useReveal();
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   return (
     <>
       <section className={section}>
