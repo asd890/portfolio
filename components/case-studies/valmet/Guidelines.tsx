@@ -319,7 +319,7 @@ export default function Guidelines({ reveal }: { reveal: object }) {
         <motion.div {...reveal} className="mt-20 md:mt-28">
           <RuleHead n={2} t="Keep the front for what people came to do">
             People open a window with a question. The front should answer the most common ones without
-            opening anything else. What does not fit goes to the first tabs.
+            opening anything else. What people need less often goes to the tabs.
           </RuleHead>
           <Anatomy />
         </motion.div>

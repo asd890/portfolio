@@ -426,8 +426,8 @@ export const TABS: { id: TabId; t: string; icon: IconId }[] = [
 const Pair = ({ children }: { children: React.ReactNode }) => <div className="grid grid-cols-2 gap-4">{children}</div>;
 const both = ["Left", "Right"];
 
-function Trend() {
-  const a = [30, 30, 31, 38, 48, 57, 62, 63, 62, 62, 61, 62, 62];
+function Trend({ alarm }: { alarm: boolean }) {
+  const a = [30, 30, 31, 38, 48, 57, 62, 63, 62, 62, ...(alarm ? [63, 66, 68.4] : [61, 62, 62])];
   const b = [30, 30, 30, 34, 43, 52, 58, 62, 63, 62, 62, 62, 62];
   const path = (d: number[]) => d.map((v, i) => `${i ? "L" : "M"}${4 + i * 22} ${206 - v * 2}`).join("");
   return (
@@ -440,14 +440,14 @@ function Trend() {
         <text x="4" y="222">10:20</text><text x="122" y="222">10:25</text><text x="238" y="222">10:30</text>
       </svg>
       <Rule />
-      {[[BLUE, "Height left", "620", "mm"], [STEEL, "Height right", "620", "mm"], [INK, "Target", "640", "mm"]].map(([c, t, v, u]) => (
+      {[[BLUE, "Height left", alarm ? "684" : "620", "mm"], [STEEL, "Height right", "620", "mm"], [INK, "Target", "640", "mm"]].map(([c, t, v, u]) => (
         <p key={t} className={`flex items-center gap-2 text-xs leading-6 ${muted}`}><span className="h-0.5 w-4" style={{ backgroundColor: c }} /><span className="flex-1">{t}</span><b className="font-semibold tabular-nums text-[#15171a]">{v}</b>{u}</p>
       ))}
     </>
   );
 }
 
-export function TabBody({ id, mode = "auto" }: { id: TabId; mode?: Mode }) {
+export function TabBody({ id, mode = "auto", alarm = false }: { id: TabId; mode?: Mode; alarm?: boolean }) {
   /* Moving by hand is locked while the machine runs itself. */
   const locked = mode === "auto";
   switch (id) {
@@ -484,7 +484,7 @@ export function TabBody({ id, mode = "auto" }: { id: TabId; mode?: Mode }) {
         </>
       );
     case "trend":
-      return <Trend />;
+      return <Trend alarm={alarm} />;
     case "alarms":
       return (
         <>

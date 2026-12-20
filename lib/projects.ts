@@ -141,9 +141,9 @@ const allProjects: Project[] = [
     slug: "valmet",
     title: "Valmet",
     category: "UX Design · Industrial Automation",
-    description: "Deciding what people need to see first, in one small window.",
+    description: "Designing the screens that help people keep large machines running.",
     fullDescription:
-      "Valmet makes the systems that run paper mills, power plants and ships. Each important part of a machine gets one small window on a screen. I design those windows, and the rules that keep them all working the same way.",
+      "Valmet makes the systems that run paper mills, power plants and ships. I design the screens people use to run those machines, and the rules that keep every screen working the same way. Good screens help people see that all is well, find things quickly, and act when something is not.",
     year: "2023 to now",
     role: "UX Designer",
     timeline: "Since February 2023",
@@ -154,7 +154,7 @@ const allProjects: Project[] = [
     image: "/projects/valmet/thumb4.jpg",
     customBody: "valmet",
     nextLead: "Next, the small windows people use to run very large machines.",
-    closing: "A small window only works when someone decides what comes first.",
+    closing: "A good day is when the machine, the screens and the people all work together.",
   },
   {
     slug: "nibnote",
