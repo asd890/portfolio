@@ -92,12 +92,11 @@ export default function V2Nav() {
           onClick={(e) => { close(); if (onHome) { e.preventDefault(); scrollTop(); } }}
           className="flex items-center gap-2 cursor-none"
         >
-          <span className="grid grid-cols-2 gap-[2px] p-[3px] w-5 h-5 rounded-[6px] bg-[#0a0a0a]">
-            <span className="rounded-full bg-white" />
-            <span className="rounded-full bg-white/50" />
-            <span className="rounded-full bg-white/50" />
-            <span className="rounded-full bg-white" />
-          </span>
+          {/* Same mark as the browser tab icon: app/favicon.ico, icon.png and apple-icon.png */}
+          <svg viewBox="0 0 64 64" aria-hidden="true" className="h-6 w-6 shrink-0">
+            <rect width="64" height="64" rx="14" fill={ACCENT} />
+            <text x="9.2" y="47.3" fontSize="56.3" fontWeight="600" letterSpacing="-2.25" fill="#fff" className="font-[family-name:var(--font-inter)]">a.</text>
+          </svg>
           <span className="font-[family-name:var(--font-inter)] font-semibold tracking-tight text-[#0a0a0a]">
             ahmed.
           </span>
