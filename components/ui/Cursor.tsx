@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 
-type CursorLabel = "View →" | "Open ↗" | null;
+type CursorLabel = string | null;
 
 const LABEL_MAP: Record<string, CursorLabel> = {
   view: "View →",
@@ -74,7 +74,8 @@ export default function Cursor() {
 
       const target = e.target as HTMLElement;
       const cursorEl = target.closest("[data-cursor]") as HTMLElement | null;
-      setLabel(cursorEl ? (LABEL_MAP[cursorEl.dataset.cursor ?? ""] ?? null) : null);
+      const text = target.closest<HTMLElement>("[data-cursor-text]")?.dataset.cursorText;
+      setLabel(text ? text : cursorEl ? (LABEL_MAP[cursorEl.dataset.cursor ?? ""] ?? null) : null);
       setHovering(!!target.closest("a, button, [data-cursor]"));
       setHidden(!!target.closest("[data-hide-cursor]") && !cursorEl);
     };
@@ -96,6 +97,7 @@ export default function Cursor() {
     <>
       {/* Dot */}
       <motion.div
+        data-cursor-dot
         className="fixed top-0 left-0 z-[9999] pointer-events-none"
         style={{ x: dotX, y: dotY }}
         animate={{ opacity: visible && !isLabel && !hidden ? 1 : 0 }}
@@ -110,6 +112,7 @@ export default function Cursor() {
 
       {/* Ring + label */}
       <motion.div
+        data-cursor-ring
         className="fixed top-0 left-0 z-[9998] pointer-events-none"
         style={{ x: ringX, y: ringY }}
         animate={{ opacity: visible && !hidden ? 1 : 0 }}

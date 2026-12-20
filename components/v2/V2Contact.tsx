@@ -27,7 +27,7 @@ export default function V2Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="px-6 pb-24 md:pb-32">
+    <section id="contact" ref={ref} className="scroll-mt-[90px] px-6 pb-24 md:pb-32">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
