@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { projects, type Project } from "@/lib/projects";
+import V2PlaygroundCard from "./V2PlaygroundCard";
 
 const ACCENT = "#3631F5";
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -188,6 +189,16 @@ export default function V2Projects() {
           </motion.div>
         ))}
       </div>
+
+      {/* Not a case study, so it gets its own lighter card */}
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, ease, delay: 0.3 }}
+        className={rest.length ? "mt-5" : ""}
+      >
+        <V2PlaygroundCard />
+      </motion.div>
     </section>
   );
 }
