@@ -82,7 +82,7 @@ const allProjects: Project[] = [
     tools: ["Figma", "Illustrator", "After Effects"],
     industry: "Fintech / Crypto / P2P Marketplace",
     accentColor: "#207ab7",
-    image: "/projects/LBCThumb.jpg",
+    image: "/projects/lbc-thumb3.jpg",
     heroImage: "/projects/lbcbanner2.jpg",
     heroVideo: {
       desktop: "/projects/lbc-hero-desktop.mp4",
