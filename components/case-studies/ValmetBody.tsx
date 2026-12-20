@@ -143,7 +143,8 @@ function SectionWindow() {
         </p>
         <p className={`${body} mt-5 max-w-3xl`}>
           Then there is the other day. Somebody next to the machine presses an emergency stop, and the
-          same screen can matter for someone&apos;s life. It has to work for both.
+          same screen can matter for someone&apos;s life. It has to work for both. I designed the
+          safety components for these screens, and the small windows that go with them.
         </p>
       </motion.div>
       <motion.figure {...reveal} id="valmet-day" className="mt-10 rounded-3xl bg-[#e6e7e8] p-3 md:p-5 lg:-mx-14">
@@ -529,7 +530,7 @@ function SectionPower() {
 const ALSO = [
   { t: "Machine controls", b: "Faceplates, symbols and full pages for paper and tissue machines." },
   { t: "Process controls", b: "Faceplates for motors, valves and the other parts that keep a plant running." },
-  { t: "Safety", b: "Emergency stops, start-up prevention and other safety components." },
+  { t: "Safety", b: "I designed the component and the faceplate for all the safety components, such as emergency stops and start-up prevention." },
   { t: "Helping developers", b: "Answering questions while a design is being built, so it ends up the way it was meant." },
 ];
 
