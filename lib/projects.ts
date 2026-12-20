@@ -139,7 +139,6 @@ const allProjects: Project[] = [
   },
   {
     slug: "nibnote",
-    wip: true,
     title: "Nibnote",
     category: "Product Design · Build Direction",
     description: "A note app I built for myself, until a medical student described the same problem.",
