@@ -55,7 +55,7 @@ export interface Project {
   closing?: string;
   /** Opts this project out of the generic body in favour of a bespoke component.
    *  ProjectDetail keeps the hero, meta grid and footer either way. */
-  customBody?: "localbitcoins" | "nibnote";
+  customBody?: "localbitcoins" | "nibnote" | "valmet";
   /** Rich content sections shown between Process and Solution. */
   content?: ContentBlock[];
   /** Kept in the file but not published: no homepage card and no page, so the
@@ -136,6 +136,25 @@ const allProjects: Project[] = [
           "Identity in the wild. The system stretched from product UI to campaign.",
       },
     ],
+  },
+  {
+    slug: "valmet",
+    title: "Valmet",
+    category: "UX Design · Industrial Automation",
+    description: "Deciding what people need to see first, in one small window.",
+    fullDescription:
+      "Valmet makes the systems that run paper mills, power plants and ships. Each important part of a machine gets one small window on a screen. I design those windows, and the rules that keep them all working the same way.",
+    year: "2023 to now",
+    role: "UX Designer",
+    timeline: "Since February 2023",
+    team: "UX, product owners, developers",
+    tools: ["Figma"],
+    industry: "Industrial Automation",
+    accentColor: "#23272d",
+    image: "/projects/valmet/thumb4.jpg",
+    customBody: "valmet",
+    nextLead: "Next, the small windows people use to run very large machines.",
+    closing: "A small window only works when someone decides what comes first.",
   },
   {
     slug: "nibnote",

@@ -8,6 +8,8 @@ import V2Nav from "@/components/v2/V2Nav";
 import V2Contact from "@/components/v2/V2Contact";
 import LocalBitcoinsBody from "@/components/case-studies/LocalBitcoinsBody";
 import NibnoteBody from "@/components/case-studies/NibnoteBody";
+import ValmetBody from "@/components/case-studies/ValmetBody";
+import { ValmetHero } from "@/components/case-studies/valmet/plates";
 import type { Project, ContentBlock, Act } from "@/lib/projects";
 import { getContrastColor } from "@/lib/colorUtils";
 
@@ -322,8 +324,10 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* Cinematic hero — kept, but titled in Inter */}
       <section ref={heroRef} className="relative h-screen overflow-hidden">
-        <motion.div className="absolute inset-0" style={{ y: imageY, scale: 1.12, transformOrigin: "center" }}>
-          {project.heroVideo ? (
+        <motion.div className="absolute inset-0" style={{ y: imageY, scale: project.customBody === "valmet" ? 1 : 1.12, transformOrigin: "center" }}>
+          {project.customBody === "valmet" ? (
+            <ValmetHero />
+          ) : project.heroVideo ? (
             <HeroVideo video={project.heroVideo} title={project.title} />
           ) : heroSrc ? (
             <Image
@@ -353,7 +357,8 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
         <div
           className="absolute inset-0 z-20 pointer-events-none"
           style={{
-            background:
+            /* The Valmet hero is drawn live and brings its own fade. */
+            background: project.customBody === "valmet" ? undefined :
               "linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.20) 42%, rgba(0,0,0,0) 100%)",
           }}
         />
@@ -438,6 +443,8 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
         <LocalBitcoinsBody closing={project.closing} accent={accent} />
       ) : project.customBody === "nibnote" ? (
         <NibnoteBody closing={project.closing} />
+      ) : project.customBody === "valmet" ? (
+        <ValmetBody closing={project.closing} />
       ) : (
         <>
         {/* The premise — the thesis paragraph on a story-first page, else the challenge */}
