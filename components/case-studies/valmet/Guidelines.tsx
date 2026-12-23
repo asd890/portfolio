@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "../useReducedMotionSafe";
-import { AlarmLine, BeltPlate, BLUE, FanPlate, Fake, type Grade, HeatPlate, Icon, INK, inter, LevelPlate, Lit, Mark, Modes, PLATE_H, PumpPlate, Step, type ZoneId } from "./plates";
+import { AlarmLine, BLUE, FanPlate, Fake, type Grade, HeatPlate, Icon, INK, inter, LevelPlate, Lit, Mark, Modes, PLATE_H, PumpPlate, Step, type ZoneId } from "./plates";
 
-/* The centre of the page: six rules for designing a faceplate, each with a demo. */
+/* The centre of the page: six rules for designing a faceplate, each with a demo. They are
+ * kept general on purpose: the ideas behind the real guidelines, not the guidelines. */
 
 const onDark = `${inter} text-base md:text-lg leading-relaxed text-white/75`;
 const small = `${inter} text-sm leading-relaxed text-white/75 md:text-base`;
@@ -20,24 +21,24 @@ function RuleHead({ n, t, children }: { n: number; t: string; children: React.Re
   );
 }
 
-/* ------------------------------------------------- rule 1: five layouts */
+/* ------------------------------------------ rule 1: a few shared layouts */
 
+/* Kept general on purpose: a few simple layouts and plain area names, not the real
+ * guideline. The windows next to them are made up. */
 const ZONES: Record<ZoneId, { t: string; h: number }> = {
   header: { t: "Name", h: 50 },
   mode: { t: "Mode", h: 34 },
-  alarm: { t: "Alarm", h: 28 },
-  part: { t: "The part", h: 0 },
+  alarm: { t: "Status", h: 34 },
+  part: { t: "What it is doing", h: 0 },
   details: { t: "Details", h: 0 },
-  more: { t: "Extra controls", h: 60 },
-  main: { t: "Main controls", h: 58 },
+  more: { t: "More", h: 60 },
+  main: { t: "Actions", h: 58 },
   chart: { t: "Chart", h: 0 },
 };
 const LAYOUTS: { id: string; t: string; b: string; rows: ZoneId[][]; plate: React.ReactNode }[] = [
-  { id: "status", t: "Only a status", b: "For parts that people read but never control, like a sensor.", rows: [["alarm"], ["part"]], plate: <LevelPlate /> },
-  { id: "controls", t: "With controls", b: "For simple parts that start and stop.", rows: [["mode"], ["alarm"], ["part"], ["main"]], plate: <FanPlate /> },
-  { id: "details", t: "With details", b: "When one value is not enough to decide what to do.", rows: [["mode"], ["alarm"], ["part", "details"], ["main"]], plate: <BeltPlate /> },
-  { id: "two", t: "Two sets of controls", b: "When people both run the part and adjust how it runs.", rows: [["mode"], ["alarm"], ["part", "details"], ["more"], ["main"]], plate: <PumpPlate /> },
-  { id: "chart", t: "With a chart", b: "When the change over time says more than the symbol.", rows: [["alarm"], ["chart"], ["main"]], plate: <HeatPlate /> },
+  { id: "read", t: "Something to read", b: "For parts that people check, but do not control.", rows: [["alarm"], ["part"]], plate: <LevelPlate /> },
+  { id: "control", t: "Something to control", b: "For parts that people also start, stop or change.", rows: [["alarm"], ["part"], ["main"]], plate: <FanPlate /> },
+  { id: "time", t: "Something that changes", b: "When the change over time says more than a single number.", rows: [["alarm"], ["chart"], ["main"]], plate: <HeatPlate /> },
 ];
 
 function Blueprint({ rows, mini = false }: { rows: ZoneId[][]; mini?: boolean }) {
@@ -55,21 +56,21 @@ function Blueprint({ rows, mini = false }: { rows: ZoneId[][]; mini?: boolean })
 }
 
 function Layouts() {
-  const [id, setId] = useState("two");
+  const [id, setId] = useState("control");
   const reduced = useReducedMotionSafe();
   const now = LAYOUTS.find((x) => x.id === id)!;
   return (
     <div className="mt-10 rounded-3xl bg-white/[0.05] p-4 ring-1 ring-white/10 md:p-8">
-      <div role="group" aria-label="Layouts" className="grid grid-cols-2 gap-2 sm:grid-cols-5 md:gap-3">
+      <div role="group" aria-label="Layouts" className="grid grid-cols-1 gap-2 sm:grid-cols-3 md:gap-3">
         {LAYOUTS.map((x) => (
           <button
             key={x.id}
             type="button"
             aria-pressed={x.id === id}
             onClick={() => setId(x.id)}
-            className={`${inter} flex items-center gap-3 rounded-2xl p-3 text-left text-sm leading-snug transition-colors sm:flex-col sm:items-start sm:p-4 ${x.id === id ? "bg-white text-[#15171a]" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12]"}`}
+            className={`${inter} flex items-center gap-3 rounded-2xl p-3 text-left text-sm leading-snug transition-colors sm:p-4 ${x.id === id ? "bg-white text-[#15171a]" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12]"}`}
           >
-            <span className="block w-[66px] shrink-0" aria-hidden="true"><Blueprint rows={x.rows} mini /></span>
+            <span className="block w-[52px] shrink-0" aria-hidden="true"><Blueprint rows={x.rows} mini /></span>
             {x.t}
           </button>
         ))}
@@ -81,11 +82,11 @@ function Layouts() {
         </div>
         <div className="grid grid-cols-1 justify-center gap-8 sm:grid-cols-[repeat(2,minmax(0,340px))] lg:contents">
           <figure className="mx-auto w-full max-w-[340px]">
-            <figcaption className={`${inter} mb-3 text-sm text-white/65`}>The plan</figcaption>
+            <figcaption className={`${inter} mb-3 text-sm text-white/65`}>The idea</figcaption>
             <Blueprint rows={now.rows} />
           </figure>
           <figure className="mx-auto w-full max-w-[340px]">
-            <figcaption className={`${inter} mb-3 text-sm text-white/65`}>The plan in use</figcaption>
+            <figcaption className={`${inter} mb-3 text-sm text-white/65`}>A made-up example</figcaption>
             <motion.div key={id} initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>{now.plate}</motion.div>
           </figure>
         </div>
@@ -96,21 +97,19 @@ function Layouts() {
 
 /* ------------------------------------------- rule 2: what the front is for */
 
-const PARTS: { id: ZoneId; q: string; t: string }[] = [
-  { id: "header", q: "What am I looking at?", t: "Name and number" },
-  { id: "mode", q: "Who is in control, me or the machine?", t: "Mode" },
-  { id: "alarm", q: "Is something wrong?", t: "Alarm" },
-  { id: "part", q: "What is it doing right now?", t: "The part" },
-  { id: "details", q: "What else should I know first?", t: "Details" },
-  { id: "more", q: "What can I adjust?", t: "Extra controls" },
-  { id: "main", q: "What can I do about it?", t: "Main controls" },
+const PARTS: { id: string; zones: ZoneId[]; q: string }[] = [
+  { id: "what", zones: ["header"], q: "What am I looking at?" },
+  { id: "ok", zones: ["alarm"], q: "Is everything all right?" },
+  { id: "doing", zones: ["part", "details"], q: "What is it doing right now?" },
+  { id: "act", zones: ["main"], q: "What can I do about it?" },
 ];
 
 function Anatomy() {
-  const [lit, setLit] = useState<ZoneId | null>("alarm");
+  const [lit, setLit] = useState<string | null>("ok");
+  const zones = PARTS.find((p) => p.id === lit)?.zones ?? null;
   return (
     <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[1fr_340px] md:gap-14 lg:gap-24">
-      <ul className="order-2 md:order-1">
+      <ul className="order-2 md:order-1 md:self-center">
         {PARTS.map((p) => (
           <li key={p.id} className="border-t border-white/15 last:border-b">
             <button
@@ -118,16 +117,15 @@ function Anatomy() {
               aria-pressed={lit === p.id}
               onClick={() => setLit(lit === p.id ? null : p.id)}
               onPointerEnter={(e) => e.pointerType === "mouse" && setLit(p.id)}
-              className={`${inter} flex min-h-[60px] w-full items-center justify-between gap-4 py-3 text-left transition-colors ${lit === p.id ? "text-white" : "text-white/65 hover:text-white"}`}
+              className={`${inter} flex min-h-[68px] w-full items-center py-3 text-left transition-colors ${lit === p.id ? "text-white" : "text-white/65 hover:text-white"}`}
             >
               <span className="text-base font-medium tracking-tight md:text-xl">{p.q}</span>
-              <span className="shrink-0 text-xs md:text-sm" style={lit === p.id ? { color: "#f6c945" } : undefined}>{p.t}</span>
             </button>
           </li>
         ))}
       </ul>
       <div className="order-1 mx-auto w-full max-w-[340px] md:order-2 md:self-center">
-        <Lit.Provider value={lit}><PumpPlate /></Lit.Provider>
+        <Lit.Provider value={zones}><PumpPlate /></Lit.Provider>
       </div>
     </div>
   );
@@ -304,14 +302,15 @@ export default function Guidelines({ reveal }: { reveal: object }) {
           <p className={`${onDark} mt-7 max-w-3xl md:text-xl`}>
             One good window does not help much if the next one works differently. A basic faceplate
             design already existed. I reviewed it, fixed the problems I found, and turned it into
-            guidelines that people use in their projects.
+            guidelines that people use in their projects. These are the ideas behind them, in a
+            simpler form.
           </p>
         </motion.div>
 
         <motion.div {...reveal} className="mt-20 md:mt-28">
           <RuleHead n={1} t="Start from a layout people already know">
-            Most machine parts fit one of five layouts. The areas always come in the same order, so
-            someone who has learned one window knows where to look in the next.
+            A few shared layouts cover most parts of a machine. Once someone has learned one window,
+            they know where to look in the next.
           </RuleHead>
           <Layouts />
         </motion.div>
@@ -319,7 +318,7 @@ export default function Guidelines({ reveal }: { reveal: object }) {
         <motion.div {...reveal} className="mt-20 md:mt-28">
           <RuleHead n={2} t="Keep the front for what people came to do">
             People open a window with a question. The front should answer the most common ones without
-            opening anything else. What people need less often goes to the tabs.
+            opening anything else. What people need less often can wait one step away.
           </RuleHead>
           <Anatomy />
         </motion.div>
@@ -328,7 +327,7 @@ export default function Guidelines({ reveal }: { reveal: object }) {
           <motion.div {...reveal} className="grid min-w-0"><Card n={3} t="The same job always looks the same" b="One way to do each thing, in every window. A link never looks like a button, because they do different things."><Pieces /></Card></motion.div>
           <motion.div {...reveal} className="grid min-w-0"><Card n={4} t="Show that something is happening" b="Big machines are slow to react. If nothing moves on the screen, people do not know if their press was received."><Delay /></Card></motion.div>
           <motion.div {...reveal} className="grid min-w-0"><Card n={5} t="Explain what is not obvious" b="A grey button should say why it is grey. A value that is not allowed should say what is."><Explain /></Card></motion.div>
-          <motion.div {...reveal} className="grid min-w-0"><Card n={6} t="One place for alarms" b="Always at the top, right under the mode. If several things are wrong, the most serious one is shown."><Alarms /></Card></motion.div>
+          <motion.div {...reveal} className="grid min-w-0"><Card n={6} t="One place for alarms" b="Problems always show up in the same place. If several things are wrong, the most serious one comes first."><Alarms /></Card></motion.div>
         </div>
       </div>
     </section>

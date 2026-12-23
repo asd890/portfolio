@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import Guidelines from "./valmet/Guidelines";
-import PowerPage, { type Part, PARTS } from "./valmet/PowerPage";
 import { AlarmLine, ArmPlate, BLUE, Fake, Icon, INK, Mark, type Mode, Plate, RED, TabBody, type TabId, TabPlate, TABS, YELLOW } from "./valmet/plates";
 
 /* Valmet case study: screens that help people see that everything runs well, find things
- * quickly, and act when something is wrong. Everything has to work together. Same frame as the other case studies. The screens are drawn in code, with
- * made-up machines in this site's own style. The one real screenshot is the old power
- * page, which has been public for years. The story and the decisions are real. */
+ * quickly, and act when something is wrong. Everything has to work together. Same frame as
+ * the other case studies. Every screen is drawn in code, with made-up machines in this
+ * site's own style, and the guidelines are shown in a general form. No real screens, and
+ * nothing from unreleased work (the ship work is only mentioned in words). The story and
+ * the decisions are real. */
 
 const ACCENT = "#3631F5";
 
@@ -404,9 +404,9 @@ function SectionDecision() {
 
 type State = "manual" | "service" | "alarm";
 const STATES: { id: State; t: string; notes: string[] }[] = [
-  { id: "manual", t: "Manual", notes: ["The mode turns yellow at the top.", "A yellow M sits beside the symbol."] },
-  { id: "service", t: "Service", notes: ["The ring around the symbol turns into warning stripes.", "Only Brake still works. The other buttons turn grey.", "A small “i” shows where there is more to read."] },
-  { id: "alarm", t: "Alarm", notes: ["The alarm appears where “No active alarms” was.", "The ring turns red, and a mark sits right beside the value that has the problem.", "Balance assist has switched itself off, so it gets a small “i”."] },
+  { id: "manual", t: "Manual", notes: ["The window shows that a person is in control now, not the machine.", "The mark is the same in every window, so nobody has to learn it twice."] },
+  { id: "service", t: "Service", notes: ["The window shows clearly that the part is being serviced.", "Buttons that cannot be used turn grey, but stay where they were.", "Where something is not obvious, there is more to read."] },
+  { id: "alarm", t: "Alarm", notes: ["The problem appears in the one place for problems.", "A mark sits right beside the value that has the problem.", "Anything that switched itself off says so."] },
 ];
 
 function SectionStates() {
@@ -442,90 +442,7 @@ function SectionStates() {
   );
 }
 
-/* -------------------------------------------------------- 06 the power page */
-
-/* Places on the old screenshot, in percent. */
-const OLD = [
-  { x: 7.4, y: 36, t: "Every generator shows more than ten things, and they all look equally important." },
-  { x: 45.5, y: 43.5, t: "Green, blue, yellow and red are all used on a normal day, so colour cannot warn anyone." },
-  { x: 21, y: 81, t: "Part numbers are printed all over the drawing, on top of the things people need to read." },
-];
-
-function SectionPower() {
-  const reveal = useReveal();
-  const [part, setPart] = useState<Part>("all");
-  const [fault, setFault] = useState(false);
-  const now = PARTS.find((p) => p.id === part)!;
-  const toggle = (f: boolean) => {
-    setFault(f);
-    setPart("all");
-  };
-  return (
-    <section className={section}>
-      <motion.div {...reveal}>
-        <Heading eyebrow="06 · From one window to a whole page">On a ship, everything needs power</Heading>
-        <p className={`${body} mt-6 max-w-3xl`}>
-          A ship makes its own electricity, and uses it to move, steer, stay cool and keep the lights on.
-          The crew looks after all of that from one page, the power management page. We took the old
-          one apart and gave it a new structure.
-        </p>
-      </motion.div>
-
-      <motion.figure {...reveal} className="mt-10 rounded-3xl bg-[#e6e7e8] p-3 md:p-5">
-        <p className={`${inter} px-1 pb-3 text-sm font-medium text-[#0a0a0a] md:px-2`}>Before</p>
-        <div className="overflow-x-auto rounded-2xl" tabIndex={0} role="group" aria-label="The old power page. It scrolls sideways on small screens.">
-          <div className="relative min-w-[760px]">
-<Image src="/projects/valmet/power-old.webp" alt="The old power management page: nine generators, dozens of switches and a great many values, in many colours." width={958} height={492} unoptimized className="block h-auto w-full" />
-            {OLD.map((o, i) => (
-              <span key={o.t} aria-hidden="true" className={`${inter} absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold text-white ring-[3px] ring-white`} style={{ left: `${o.x}%`, top: `${o.y}%`, backgroundColor: ACCENT }}>{i + 1}</span>
-            ))}
-          </div>
-        </div>
-        <ol className="grid gap-x-8 gap-y-4 px-1 pb-2 pt-5 md:grid-cols-3 md:px-2">
-          {OLD.map((o, i) => (
-            <li key={o.t} className={`${inter} flex gap-3 text-sm leading-relaxed text-[#0a0a0a]/75`}>
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white" style={{ backgroundColor: ACCENT }}>{i + 1}</span>
-              {o.t}
-            </li>
-          ))}
-        </ol>
-      </motion.figure>
-
-      <motion.p {...reveal} className={`${body} mt-12 max-w-3xl md:mt-16`}>
-        Nothing on that page was useless. It was just hard to see whether all was well, and where to look.
-        So we arranged the new one around the questions the crew has, and let it follow the power.
-      </motion.p>
-
-      <motion.figure {...reveal} id="valmet-power" className="mt-8 rounded-3xl bg-[#e6e7e8] p-3 md:p-5 lg:-mx-14">
-        <div className="flex flex-col gap-4 px-1 pb-4 md:px-2 lg:flex-row lg:items-start lg:justify-between">
-          <Pills name="Parts of the page" items={PARTS} value={part} onChange={setPart} />
-          <button
-            type="button"
-            aria-pressed={fault}
-            onClick={() => toggle(!fault)}
-            className={`${inter} min-h-11 shrink-0 self-start rounded-full bg-white px-5 text-sm font-medium`}
-            style={{ color: RED, boxShadow: `inset 0 0 0 1.5px ${RED}` }}
-          >
-            {fault ? "Start it again" : "Stop a generator"}
-          </button>
-        </div>
-        <p aria-live="polite" className={`${inter} min-h-[4.5rem] max-w-3xl px-1 pb-4 text-sm leading-relaxed text-[#0a0a0a]/75 md:min-h-[3.5rem] md:px-2 md:text-base`}>
-          {fault && part === "all" ? (
-            <><span className="font-medium text-[#0a0a0a]">Generator 2 has stopped.</span> It is the only thing in red. The other five have taken over its share, and the middle shows there is still power to spare.</>
-          ) : (
-            <><span className="font-medium text-[#0a0a0a]">{now.q}</span> {now.b}</>
-          )}
-        </p>
-        <PowerPage part={part} fault={fault} />
-        <figcaption className={`${label} px-1 pb-1 pt-4 md:px-2`}>
-          The new structure, redrawn in a general form with made-up names and numbers.
-        </figcaption>
-      </motion.figure>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------- 07 rest */
+/* --------------------------------------------------------------- 06 rest */
 
 const ALSO = [
   { t: "Machine controls", b: "Faceplates, symbols and full pages for paper and tissue machines." },
@@ -539,11 +456,12 @@ function SectionAlso() {
   return (
     <section className={section}>
       <motion.div {...reveal}>
-        <Heading eyebrow="07 · The rest of the job">Everything has to work together</Heading>
+        <Heading eyebrow="06 · The rest of the job">Everything has to work together</Heading>
         <p className={`${body} mt-6 max-w-3xl`}>
           A good window is not enough if the symbol, the page or the alarm around it works differently.
-          So I work on many of these parts at the same time. I have also made concepts for energy management.
-          Work that has not been released is either left out or redrawn in a general form.
+          So I work on many of these parts at the same time. Right now I am also designing for ships.
+          Work that has not been released is left out, and everything shown here is redrawn in a
+          general form.
         </p>
       </motion.div>
       <dl className="mt-10 grid grid-cols-1 gap-x-12 sm:grid-cols-2">
@@ -581,7 +499,6 @@ export default function ValmetBody({ closing }: { closing?: string }) {
       <SectionDecision />
       <SectionStates />
       <Guidelines reveal={reveal} />
-      <SectionPower />
       <SectionAlso />
       <SectionClose closing={closing} />
     </>

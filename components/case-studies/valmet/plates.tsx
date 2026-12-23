@@ -24,14 +24,15 @@ export const PLATE_H = 452;
 
 /* Every window is made of the same areas. The guidelines light one up at a time. */
 export type ZoneId = "header" | "mode" | "alarm" | "part" | "details" | "more" | "main" | "chart";
-export const Lit = createContext<ZoneId | null>(null);
+export const Lit = createContext<ZoneId | ZoneId[] | null>(null);
 
 function Z({ id, className = "", children }: { id: ZoneId; className?: string; children: React.ReactNode }) {
   const lit = useContext(Lit);
+  const on = Array.isArray(lit) ? lit.includes(id) : lit === id;
   return (
     <div
       className={`${className} transition-opacity duration-300`}
-      style={lit ? { opacity: lit === id ? 1 : 0.2, outline: lit === id ? `2px solid ${BLUE}` : undefined, outlineOffset: 3, borderRadius: 6 } : undefined}
+      style={lit ? { opacity: on ? 1 : 0.2, outline: on ? `2px solid ${BLUE}` : undefined, outlineOffset: 3, borderRadius: 6 } : undefined}
     >
       {children}
     </div>
