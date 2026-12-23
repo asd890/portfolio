@@ -297,13 +297,15 @@ export default function Guidelines({ reveal }: { reveal: object }) {
     <section className="py-20 md:py-28" style={{ backgroundColor: INK }}>
       <div className="mx-auto max-w-6xl px-6">
         <motion.div {...reveal}>
-          <p className={`${inter} text-xs uppercase tracking-widest text-white/60`}>05 · The guidelines</p>
+          <p className={`${inter} text-xs uppercase tracking-widest text-white/60`}>06 · The guidelines</p>
           <h2 className={`${inter} mt-6 max-w-4xl font-semibold tracking-tight text-white`} style={{ fontSize: "clamp(2.4rem, 6vw, 4.5rem)", lineHeight: 1.04 }}>Six rules for every window</h2>
           <p className={`${onDark} mt-7 max-w-3xl md:text-xl`}>
             One good window does not help much if the next one works differently. A basic faceplate
             design already existed. I reviewed it, fixed the problems I found, and turned it into
-            guidelines that people use in their projects. These are the ideas behind them, in a
-            simpler form.
+            guidelines. Today every automation team uses them, more than 10 teams, along with project
+            people and customers who work with faceplates. The design system and templates behind
+            them follow the standards for industrial systems in the EU. These are the ideas behind
+            the guidelines, in a simpler form.
           </p>
         </motion.div>
 
@@ -327,7 +329,7 @@ export default function Guidelines({ reveal }: { reveal: object }) {
           <motion.div {...reveal} className="grid min-w-0"><Card n={3} t="The same job always looks the same" b="One way to do each thing, in every window. A link never looks like a button, because they do different things."><Pieces /></Card></motion.div>
           <motion.div {...reveal} className="grid min-w-0"><Card n={4} t="Show that something is happening" b="Big machines are slow to react. If nothing moves on the screen, people do not know if their press was received."><Delay /></Card></motion.div>
           <motion.div {...reveal} className="grid min-w-0"><Card n={5} t="Explain what is not obvious" b="A grey button should say why it is grey. A value that is not allowed should say what is."><Explain /></Card></motion.div>
-          <motion.div {...reveal} className="grid min-w-0"><Card n={6} t="One place for alarms" b="Problems always show up in the same place. If several things are wrong, the most serious one comes first."><Alarms /></Card></motion.div>
+          <motion.div {...reveal} className="grid min-w-0"><Card n={6} t="One place for alarms" b="Problems always show up in the same place, sorted by priority, so the most serious one comes first. People acknowledge an alarm to show they have seen it."><Alarms /></Card></motion.div>
         </div>
       </div>
     </section>
