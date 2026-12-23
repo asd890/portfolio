@@ -8,7 +8,7 @@ const ACCENT = "#3631F5";
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 // Drop your photo here: /public/portrait.jpg
-const PORTRAIT = "/portrait.jpg";
+const PORTRAIT = "/portrait-2.jpg";
 
 const stats = [
   { n: "8+", l: "Years experience" },
@@ -31,7 +31,7 @@ function Portrait() {
   const [failed, setFailed] = useState(false);
   return (
     <div
-      className="relative w-full overflow-hidden rounded-3xl"
+      className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl md:max-w-none"
       style={{ aspectRatio: "4 / 5", backgroundColor: ACCENT }}
     >
       {!failed ? (
@@ -41,7 +41,7 @@ function Portrait() {
           fill
           onError={() => setFailed(true)}
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, 340px"
+          sizes="(max-width: 768px) 320px, 420px" quality={90}
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">

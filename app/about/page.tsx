@@ -8,7 +8,7 @@ import V2Contact from "@/components/v2/V2Contact";
 
 const ACCENT = "#3631F5";
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
-const PORTRAIT = "/portrait.jpg";
+const PORTRAIT = "/portrait-2.jpg";
 
 const now = [
   { label: "Currently at", value: "Valmet" },
@@ -108,9 +108,9 @@ function Label({ children }: { children: React.ReactNode }) {
 function Portrait() {
   const [failed, setFailed] = useState(false);
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl" style={{ aspectRatio: "4 / 5", backgroundColor: ACCENT }}>
+    <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl md:max-w-none" style={{ aspectRatio: "4 / 5", backgroundColor: ACCENT }}>
       {!failed ? (
-        <Image src={PORTRAIT} alt="Ahmed Naik" fill onError={() => setFailed(true)} className="object-cover" sizes="(max-width: 768px) 100vw, 360px" />
+        <Image src={PORTRAIT} alt="Ahmed Naik" fill onError={() => setFailed(true)} className="object-cover" sizes="(max-width: 768px) 320px, 420px" quality={90} />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="font-[family-name:var(--font-inter)] font-medium text-white/90" style={{ fontSize: "clamp(3rem,8vw,5rem)" }}>AN</span>
