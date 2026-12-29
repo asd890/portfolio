@@ -168,7 +168,6 @@ const allProjects: Project[] = [
     nextLead: "Next, the brand of a bitcoin marketplace used in 190+ countries.",
     closing: "The logo was the starting point. The identity is everything people saw around it.",
     /* Only on this computer until Ahmed approves it. */
-    wip: true,
   },
   {
     slug: "valmet",
