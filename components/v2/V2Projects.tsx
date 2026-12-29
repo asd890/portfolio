@@ -7,7 +7,7 @@ import { motion, useInView } from "framer-motion";
 import { projects, type Project } from "@/lib/projects";
 import V2PlaygroundCard from "./V2PlaygroundCard";
 import BrandBoard from "./BrandBoard";
-import LbcDuoCard from "./LbcDuoCard";
+import LbcPair from "./LbcPair";
 
 const ACCENT = "#3631F5";
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -139,7 +139,7 @@ export default function V2Projects() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
 
-  // The two LocalBitcoins studies share one featured card, with a switch between them.
+  // The two LocalBitcoins studies sit together as a pair of cards in one brand panel.
   const brand = projects.find((p) => p.slug === "localbitcoins-identity");
   const [featured, ...others] = projects;
   const duo = featured.slug === "localbitcoins" && brand;
@@ -171,7 +171,7 @@ export default function V2Projects() {
         transition={{ duration: 0.7, ease, delay: 0.1 }}
         className="mb-5"
       >
-        {duo ? <LbcDuoCard product={featured} brand={brand} eager /> : <WideCard project={featured} label="Featured" eager />}
+        {duo ? <LbcPair product={featured} brand={brand} eager /> : <WideCard project={featured} label="Featured" eager />}
       </motion.div>
 
       {/* Remaining projects grid */}
