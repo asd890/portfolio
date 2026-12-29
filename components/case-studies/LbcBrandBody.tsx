@@ -10,6 +10,8 @@ import Language from "./lbc/Language";
 import { StickyBoard, Worksheets } from "./lbc/Workshop";
 import BrandBook from "./lbc/BrandBook";
 import Typography from "./lbc/Typography";
+import Motion from "./lbc/Motion";
+import StoreStrip from "./lbc/StoreStrip";
 import PosterBuilder from "./lbc/PosterBuilder";
 
 /* LocalBitcoins identity: a short, image-led case study for visual design roles.
@@ -447,12 +449,20 @@ function SectionWild() {
         <Eyebrow>09 · In use</Eyebrow>
         <Headline>One identity, everywhere people met it</Headline>
         <p className={`${body} mt-6`}>
-          The brand on social media, as an app, and in campaigns: the posts and campaign artwork
-          are the real ones, shown in new settings.
+          The brand on social media, in motion, as an app, and in campaigns: the posts, videos and
+          campaign artwork are the real ones, shown in new settings.
         </p>
       </motion.div>
       <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
         <motion.div {...reveal} className="md:col-span-2"><Shot src="social-6.jpg" alt="A phone showing the brand's Instagram profile and feed, with four of the real posts set two on each side, on brand blue with the sun rays rising behind" w={2400} h={1500} /></motion.div>
+        <motion.div {...reveal} className="md:col-span-2">
+          <Motion />
+          <p className={caption}>Two promo videos, motion and edit by me, 2022. The videos are the originals; the phone setting is made for this portfolio.</p>
+        </motion.div>
+        <motion.div {...reveal} className="md:col-span-2">
+          <StoreStrip />
+          <p className={caption}>The original App Store screenshots, 2022. Three headlines were still placeholders in the files, so I filled them in for this portfolio with lines from the app promo.</p>
+        </motion.div>
         <motion.div {...reveal}><Shot src="app-icon-4.jpg" alt="The app icon large and at its smaller sizes, beside two modern phones: the launch screen and the buy screen" w={3200} h={2000} sizes="(max-width: 768px) 100vw, 500px" /></motion.div>
         <motion.div {...reveal}><Shot src="rewind-3.jpg" alt="The Rewind 2022 campaign in a dark setting: the glowing Rewind title over the cassette and the year-in-review newspaper, with the Spanish title Resumen del 2022" w={3200} h={2000} sizes="(max-width: 768px) 100vw, 500px" /></motion.div>
         <motion.div {...reveal} className="md:col-span-2"><Shot src="infographics-2.jpg" alt="The two El Salvador infographics printed as an open booklet on warm paper" w={3200} h={2000} /></motion.div>
