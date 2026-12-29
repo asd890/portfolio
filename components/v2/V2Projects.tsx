@@ -6,6 +6,8 @@ import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { projects, type Project } from "@/lib/projects";
 import V2PlaygroundCard from "./V2PlaygroundCard";
+import BrandBoard from "./BrandBoard";
+import LbcDuoCard from "./LbcDuoCard";
 
 const ACCENT = "#3631F5";
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -24,13 +26,17 @@ function CardImage({
 }) {
   const [failed, setFailed] = useState(false);
   const accent = project.accentColor ?? "#888";
+  // The identity study shows a live brand board instead of a photo, so it reads as visual design.
+  const board = project.slug === "localbitcoins-identity";
 
   return (
     <div
       className="group relative w-full overflow-hidden rounded-2xl"
       style={{ aspectRatio: ratio, backgroundColor: accent }}
     >
-      {project.image && !failed ? (
+      {board ? (
+        <BrandBoard />
+      ) : project.image && !failed ? (
         <Image
           src={project.image}
           alt={project.title}
@@ -51,11 +57,13 @@ function CardImage({
         </div>
       )}
 
-      {/* Tint + arrow badge on hover */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: `linear-gradient(to top, ${accent}40, transparent 60%)` }}
-      />
+      {/* Tint + arrow badge on hover (no tint on the brand board, so its colours stay true) */}
+      {!board && (
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style={{ background: `linear-gradient(to top, ${accent}40, transparent 60%)` }}
+        />
+      )}
       <div
         className="absolute top-3 right-3 flex items-center justify-center w-10 h-10 rounded-full
           opacity-0 translate-y-2 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100
@@ -71,6 +79,9 @@ function CardImage({
 function Chips({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
+      <span className="rounded-full bg-white px-2.5 py-1 font-[family-name:var(--font-inter)] text-[11px] font-medium text-[#0a0a0a] ring-1 ring-black/10">
+        {project.category.split(" · ")[0]}
+      </span>
       <span className="rounded-full bg-[#0a0a0a] px-2.5 py-1 font-[family-name:var(--font-inter)] text-[11px] text-white">
         {project.year}
       </span>
@@ -128,7 +139,13 @@ export default function V2Projects() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
 
-  const [featured, ...rest] = projects;
+  // The two LocalBitcoins studies share one featured card, with a switch between them.
+  const brand = projects.find((p) => p.slug === "localbitcoins-identity");
+  const [featured, ...others] = projects;
+  const duo = featured.slug === "localbitcoins" && brand;
+  const rest = duo ? others.filter((p) => p !== brand) : others;
+  // With an odd number of cards in the two-column grid, the last one goes wide, so none sits alone.
+  const wideLast = rest.length > 1 && rest.length % 2 === 1;
 
   return (
     <section id="work" ref={ref} className="mx-auto max-w-5xl scroll-mt-[90px] px-6 pb-28 md:pb-36">
@@ -154,7 +171,7 @@ export default function V2Projects() {
         transition={{ duration: 0.7, ease, delay: 0.1 }}
         className="mb-5"
       >
-        <WideCard project={featured} label="Featured" eager />
+        {duo ? <LbcDuoCard product={featured} brand={brand} eager /> : <WideCard project={featured} label="Featured" eager />}
       </motion.div>
 
       {/* Remaining projects grid */}
@@ -165,8 +182,9 @@ export default function V2Projects() {
             initial={{ opacity: 0, y: 36 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease, delay: 0.2 + i * 0.08 }}
+            className={wideLast && i === rest.length - 1 ? "md:col-span-2" : undefined}
           >
-            {rest.length === 1 ? (
+            {rest.length === 1 || (wideLast && i === rest.length - 1) ? (
               <WideCard project={p} label={p.category} />
             ) : (
               <Link

@@ -1,5 +1,6 @@
 "use client";
 
+import LbcHero from "@/components/case-studies/lbc/Hero";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
@@ -9,6 +10,7 @@ import V2Contact from "@/components/v2/V2Contact";
 import LocalBitcoinsBody from "@/components/case-studies/LocalBitcoinsBody";
 import NibnoteBody from "@/components/case-studies/NibnoteBody";
 import ValmetBody from "@/components/case-studies/ValmetBody";
+import LbcBrandBody from "@/components/case-studies/LbcBrandBody";
 import { ValmetHero } from "@/components/case-studies/valmet/plates";
 import type { Project, ContentBlock, Act } from "@/lib/projects";
 import { getContrastColor } from "@/lib/colorUtils";
@@ -27,10 +29,10 @@ function youtubeEmbedUrl(url: string): string | null {
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null;
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children, dot = ACCENT }: { children: React.ReactNode; dot?: string }) {
   return (
     <div className="flex items-center gap-2 mb-6">
-      <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: ACCENT }} />
+      <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: dot }} />
       <span className="font-[family-name:var(--font-inter)] text-xs tracking-widest uppercase text-[#0a0a0a]/45">
         {children}
       </span>
@@ -301,6 +303,11 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
   const accent = project.accentColor ?? "#888888";
   const textColor = getContrastColor(accent);
   const heroSrc = project.heroImage ?? project.image ?? null;
+  // The identity page centres its hero title under the centred image group.
+  const mid = project.customBody === "lbcbrand";
+  // The identity page runs on the brand's own light blue and cobalt ink, top to bottom.
+  const pageBg = mid ? "#F6F9FC" : "#f1f0ec";
+  const ink = mid ? "text-[#00375D]" : "text-[#0a0a0a]";
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -319,14 +326,16 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f1f0ec" }}>
+    <div className="min-h-screen" style={{ backgroundColor: pageBg }}>
       <V2Nav />
 
       {/* Cinematic hero — kept, but titled in Inter */}
       <section ref={heroRef} className="relative h-screen overflow-hidden">
-        <motion.div className="absolute inset-0" style={{ y: imageY, scale: project.customBody === "valmet" ? 1 : 1.12, transformOrigin: "center" }}>
+        <motion.div className="absolute inset-0" style={{ y: imageY, scale: project.customBody === "valmet" || project.customBody === "lbcbrand" ? 1 : 1.12, transformOrigin: "center" }}>
           {project.customBody === "valmet" ? (
             <ValmetHero />
+          ) : project.customBody === "lbcbrand" ? (
+            <LbcHero />
           ) : project.heroVideo ? (
             <HeroVideo video={project.heroVideo} title={project.title} />
           ) : heroSrc ? (
@@ -365,12 +374,12 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
         {/* Bottom-left text — v2 pills + Inter title */}
         <motion.div
-          className="absolute bottom-0 left-0 right-0 z-30 mx-auto max-w-5xl px-6 pb-10 md:pb-14"
+          className={`absolute bottom-0 left-0 right-0 z-30 mx-auto max-w-5xl px-6 pb-10 md:pb-14 ${mid ? "text-center" : ""}`}
           initial="hidden"
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.6 } } }}
         >
-          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2 mb-5">
+          <motion.div variants={fadeUp} className={`flex flex-wrap items-center gap-2 mb-5 ${mid ? "justify-center" : ""}`}>
             <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1 font-[family-name:var(--font-inter)] text-[11px] text-white/90">
               {project.year}
             </span>
@@ -389,7 +398,7 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
           <motion.p
             variants={fadeUp}
-            className="mt-4 font-[family-name:var(--font-inter)] text-white/70 max-w-xl leading-relaxed"
+            className={`mt-4 font-[family-name:var(--font-inter)] text-white/70 max-w-xl leading-relaxed ${mid ? "mx-auto" : ""}`}
           >
             {project.description}
           </motion.p>
@@ -416,10 +425,21 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
       {/* Overview */}
       <section className="mx-auto max-w-5xl px-6 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp}>
-          <Eyebrow>Overview</Eyebrow>
-          <p className="font-[family-name:var(--font-inter)] text-xl md:text-2xl leading-relaxed text-[#0a0a0a]">
+          <Eyebrow dot={mid ? "#F5821F" : undefined}>Overview</Eyebrow>
+          <p className={`font-[family-name:var(--font-inter)] text-xl md:text-2xl leading-relaxed ${ink}`}>
             {project.fullDescription}
           </p>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-[family-name:var(--font-inter)] mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              style={{ backgroundColor: "#0a0a0a" }}
+            >
+              Try {project.title} <span aria-hidden>↗</span>
+            </a>
+          )}
         </motion.div>
         <motion.div
           initial="hidden"
@@ -430,19 +450,39 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
         >
           {meta.map(({ label, value }) => (
             <div key={label}>
-              <p className="font-[family-name:var(--font-inter)] text-[10px] tracking-widest uppercase text-[#0a0a0a]/35 mb-1.5">
+              <p className={`font-[family-name:var(--font-inter)] text-[10px] tracking-widest uppercase ${ink} opacity-40 mb-1.5`}>
                 {label}
               </p>
-              <p className="font-[family-name:var(--font-inter)] text-sm text-[#0a0a0a]/80">{value}</p>
+              <p className={`font-[family-name:var(--font-inter)] text-sm ${ink} opacity-80`}>{value}</p>
             </div>
           ))}
         </motion.div>
       </section>
 
+      {/* The result, near the top, for people who skim. */}
+      {project.results && (
+        <section className="mx-auto max-w-5xl px-6 pb-6 md:pb-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp}>
+            <Eyebrow>Results</Eyebrow>
+            <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+              {project.results.map((r) => (
+                <li key={r.label} className="border-t border-black/10 py-5">
+                  <p className="font-[family-name:var(--font-inter)] text-2xl font-semibold tracking-tight text-[#0a0a0a] md:text-3xl">{r.big}</p>
+                  <p className="font-[family-name:var(--font-inter)] mt-2 text-base font-medium text-[#0a0a0a]">{r.label}</p>
+                  <p className="font-[family-name:var(--font-inter)] mt-1.5 text-sm leading-relaxed text-[#0a0a0a]/65">{r.note}</p>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </section>
+      )}
+
       {project.customBody === "localbitcoins" ? (
         <LocalBitcoinsBody closing={project.closing} accent={accent} />
       ) : project.customBody === "nibnote" ? (
         <NibnoteBody closing={project.closing} />
+      ) : project.customBody === "lbcbrand" ? (
+        <LbcBrandBody closing={project.closing} />
       ) : project.customBody === "valmet" ? (
         <ValmetBody closing={project.closing} />
       ) : (
@@ -589,7 +629,7 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
           <>
             <Link
               href={`/projects/${next.slug}`}
-              className="group grid grid-cols-1 md:grid-cols-2 gap-2 items-stretch rounded-3xl bg-[#eceae5] p-3 cursor-none"
+              className={`group grid grid-cols-1 md:grid-cols-2 gap-2 items-stretch rounded-3xl p-3 cursor-none ${mid ? "bg-[#E3EEF8]" : "bg-[#eceae5]"}`}
             >
               <div
                 className="relative overflow-hidden rounded-2xl"

@@ -141,7 +141,9 @@ function CoinRules() {
       <circle cx="116" cy="116" r="70" {...dash} />
       {Array.from({ length: 24 }, (_, i) => {
         const a = (i / 24) * Math.PI * 2;
-        return <path key={i} d={`M${116 + Math.cos(a) * 104} ${116 + Math.sin(a) * 104}L${116 + Math.cos(a) * 112} ${116 + Math.sin(a) * 112}`} stroke={ACCENT} strokeWidth="1" />;
+        /* Rounded, so the server and the browser draw exactly the same numbers. */
+        const n = (v: number) => v.toFixed(2);
+        return <path key={i} d={`M${n(116 + Math.cos(a) * 104)} ${n(116 + Math.sin(a) * 104)}L${n(116 + Math.cos(a) * 112)} ${n(116 + Math.sin(a) * 112)}`} stroke={ACCENT} strokeWidth="1" />;
       })}
       {/* The escrow lock: the coins are held until the buyer has paid. */}
       <rect x="98" y="112" width="36" height="28" rx="5" {...box} />
@@ -151,7 +153,7 @@ function CoinRules() {
 }
 function CoinStates() {
   const arc = (from: number, to: number) => {
-    const p = (t: number) => [116 + Math.cos(t) * 92, 116 + Math.sin(t) * 92];
+    const p = (t: number) => [(116 + Math.cos(t) * 92).toFixed(2), (116 + Math.sin(t) * 92).toFixed(2)];
     const [x1, y1] = p(from), [x2, y2] = p(to);
     return `M${x1} ${y1}A92 92 0 0 1 ${x2} ${y2}`;
   };

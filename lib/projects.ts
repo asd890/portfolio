@@ -53,9 +53,14 @@ export interface Project {
   nextLead?: string;
   /** Closing line shown in the accent card. */
   closing?: string;
+  /** The result, shown straight after the overview so people who skim still see it.
+   *  Only facts that are already in the case study. */
+  results?: { big: string; label: string; note: string }[];
+  /** A link to the live product, shown in the overview. */
+  liveUrl?: string;
   /** Opts this project out of the generic body in favour of a bespoke component.
    *  ProjectDetail keeps the hero, meta grid and footer either way. */
-  customBody?: "localbitcoins" | "nibnote" | "valmet";
+  customBody?: "localbitcoins" | "nibnote" | "valmet" | "lbcbrand";
   /** Rich content sections shown between Process and Solution. */
   content?: ContentBlock[];
   /** Kept in the file but not published: no homepage card and no page, so the
@@ -93,6 +98,12 @@ const allProjects: Project[] = [
     images: ["/projects/lbcbanner2.jpg", "/projects/lbcBanner2.png"],
     customBody: "localbitcoins",
     nextLead: "Next, a product with strangers in 190+ countries.",
+    results: [
+      { big: "Risky → secure", label: "How people described it after the redesign", note: "“Complex” and “risky” became “clear”, “secure” and “in control”, most of all around escrow." },
+      { big: "50", label: "Interviews in 6 countries", note: "The research every design decision came from." },
+      { big: "1", label: "Design system for web and mobile", note: "Built and maintained by me, for a product used in 190+ countries." },
+      { big: "Orderly", label: "Shutdown, with money still held", note: "People moved their funds out without confusion, within a 12-month window." },
+    ],
     thesis:
       "LocalBitcoins was never really a trading product. It was a machine for getting two strangers, who had every reason to distrust each other, to swap money that could never be un-swapped. My job was to design that trust. And then, in 2023, to help everyone walk away from it safely.",
     acts: [
@@ -138,6 +149,28 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "localbitcoins-identity",
+    title: "LocalBitcoins identity",
+    category: "Visual Identity · Brand Book",
+    description: "A brand identity built around an existing logo: the brand book, the rules, and the brand in use.",
+    fullDescription:
+      "LocalBitcoins had a new logo, designed just before I joined. I designed the brand identity around it: the colours, the visual language, the rules for using the logo, and the brand book that brought it all together, from business cards to billboards.",
+    year: "2022",
+    role: "Brand identity and brand book",
+    timeline: "Alongside the product redesign",
+    team: "Me, around a logo made before I joined",
+    tools: ["Figma", "Illustrator"],
+    industry: "Fintech / Crypto",
+    accentColor: "#006eb9",
+    image: "/projects/lbc-brand/thumb-3.jpg",
+    heroImage: "/projects/lbc-brand/key-hero-2.jpg",
+    customBody: "lbcbrand",
+    nextLead: "Next, the brand of a bitcoin marketplace used in 190+ countries.",
+    closing: "The logo was the starting point. The identity is everything people saw around it.",
+    /* Only on this computer until Ahmed approves it. */
+    wip: true,
+  },
+  {
     slug: "valmet",
     title: "Valmet",
     category: "UX Design · Industrial Automation",
@@ -173,6 +206,7 @@ const allProjects: Project[] = [
     image: "/projects/nibnote/thumb7.jpg",
     heroImage: "/projects/nibnote/hero10.jpg",
     customBody: "nibnote",
+    liveUrl: "https://nibnote.app",
     nextLead: "Next, a product that started with one user: me.",
     closing: "Building it took four days. Finding out who it was for took talking to people.",
   },

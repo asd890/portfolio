@@ -705,7 +705,7 @@ function EscrowVisual() {
 const CHANGES = [
   {
     title: "Trust you can see",
-    body: "The offer list ranked strangers by price alone. We put the signals that actually predict a safe trade on every profile: trades completed, verification tier, feedback, typical release time. We deliberately skipped a single trust score, because a number nobody can explain doesn’t build trust.",
+    body: "The offer list ranked strangers by price alone. I put the signals that actually predict a safe trade on every profile: trades completed, verification tier, feedback, typical release time. I deliberately skipped a single trust score, because a number nobody can explain doesn’t build trust.",
     visual: (
       <Shot
         src="/projects/lbc/trader-profile.jpg"
@@ -739,7 +739,7 @@ function SectionChanges() {
   return (
     <section className={section}>
       <motion.div {...reveal}>
-        <Eyebrow>05 · What we changed</Eyebrow>
+        <Eyebrow>05 · What I changed</Eyebrow>
         <Headline>Three decisions that made trust visible</Headline>
       </motion.div>
 
@@ -751,8 +751,8 @@ function SectionChanges() {
             Escrow you can follow
           </p>
           <p className={`${inter} text-sm md:text-base leading-relaxed text-[#0a0a0a]/70`}>
-            The old flow went silent after you paid. We made escrow a visible timeline: who holds
-            the money, what just happened, what happens next. Then we rewrote the system’s voice,
+            The old flow went silent after you paid. I made escrow a visible timeline: who holds
+            the money, what just happened, what happens next. Then I rewrote the system’s voice,
             from “Funds pending release” to plain sentences about your money.
           </p>
         </div>
@@ -785,7 +785,7 @@ function SectionChanges() {
        *  a block each, so the page keeps the thread without the length. */}
       <motion.p {...reveal} className={`${inter} mt-14 max-w-3xl text-sm md:text-base leading-relaxed text-[#0a0a0a]/55`}>
         Two more followed the same logic. We adapted wording, ID examples and payment methods to
-        local reality in every market we served, and regrouped the cluttered dashboard into three
+        local reality in every market we served, and I regrouped the cluttered dashboard into three
         clear homes, so the next step was always obvious.
       </motion.p>
     </section>
@@ -829,7 +829,7 @@ function SectionTesting() {
       </motion.div>
 
       <motion.p {...reveal} className={`${inter} mt-6 max-w-3xl text-base leading-relaxed text-[#0a0a0a]/70`}>
-        We assumed more detail would mean more reassurance. Testers skimmed the full timeline and
+        I assumed more detail would mean more reassurance. Testers skimmed the full timeline and
         still felt anxious, because it answered questions they weren’t asking. Cutting it to the
         only two that mattered did more for confidence than any amount of completeness.
       </motion.p>
