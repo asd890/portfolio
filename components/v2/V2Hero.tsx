@@ -168,7 +168,7 @@ export default function V2Hero() {
         </div>
         {exp.has("ink") && <HeroInk area={box} />}
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-32 md:px-10 md:pt-40 lg:py-32">
+        <div className="relative z-10 mx-auto w-full max-w-[1000px] px-4 pb-20 pt-32 md:px-3 md:pt-40 lg:py-32">
           {/* Status pills */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -254,7 +254,7 @@ export default function V2Hero() {
               UX designer at Valmet. Before that, LocalBitcoins.
             </motion.p>
             {/* On phones and tablets the note sits here, under the headline. */}
-            <div className="pointer-events-none -rotate-3 lg:hidden">
+            <div className="pointer-events-none -rotate-3 pl-1.5 lg:hidden">
               <HandNote
                 reduced={reduced}
                 delay={1.3}
