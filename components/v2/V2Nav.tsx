@@ -84,7 +84,7 @@ export default function V2Nav() {
   };
 
   return (
-    <div ref={bar} className="fixed top-4 left-0 right-0 z-50 px-4">
+    <div ref={bar} className="fixed top-6 left-0 right-0 z-50 px-4 md:top-7">
       <nav className="mx-auto max-w-5xl flex items-center justify-between gap-4 rounded-full border border-black/5 bg-white/80 backdrop-blur-md pl-5 pr-2 py-2 shadow-[0_6px_24px_-12px_rgba(0,0,0,0.25)]">
         {/* Logo */}
         <Link
