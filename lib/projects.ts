@@ -187,7 +187,7 @@ const allProjects: Project[] = [
     industry: "Industrial Automation",
     accentColor: "#23272d",
     image: "/projects/valmet/thumb15.jpg",
-    hoverImage: "/projects/valmet/thumb14-bright.jpg",
+    hoverImage: "/projects/valmet/thumb16-bright.jpg",
     customBody: "valmet",
     nextLead: "Next, the small windows people use to run very large machines.",
     closing: "A good day is when the machine, the screens and the people all work together.",

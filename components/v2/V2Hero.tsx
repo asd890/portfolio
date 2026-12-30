@@ -33,21 +33,22 @@ const HEADLINE: { w: string; peek?: PeekId; mark?: MarkKind }[] = [
 ];
 
 /* Experiment "peek": pointing at a phrase shows a small picture of that work by the
- * cursor, and the phrase opens the case study. Ships stay in words, on purpose. */
+ * cursor, and the phrase opens the case study. The previews use the full-colour pictures
+ * (the same ones the cards show on hover). Ships stay in words, on purpose. */
 const PEEKS: Record<PeekId, { href: string; src: string; label: string }> = {
   lbc: {
     href: "/projects/localbitcoins",
-    src: "/projects/lbc-thumb9.jpg",
+    src: "/projects/lbc-thumb8-bright.jpg",
     label: "LocalBitcoins",
   },
   valmet: {
     href: "/projects/valmet",
-    src: "/projects/valmet/thumb15.jpg",
+    src: "/projects/valmet/thumb16-bright.jpg",
     label: "Valmet",
   },
   nibnote: {
     href: "/projects/nibnote",
-    src: "/projects/nibnote/thumb13.jpg",
+    src: "/projects/nibnote/thumb12-bright.jpg",
     label: "Nibnote",
   },
 };
