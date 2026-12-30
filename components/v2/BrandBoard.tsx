@@ -22,7 +22,7 @@ const move =
 export default function BrandBoard() {
   return (
     <div
-      className={`${mulish.className} absolute inset-0 bg-[#e4e3de] transition-colors duration-700 ease-out group-hover:bg-[#DCEDFA] motion-reduce:transition-none`}
+      className={`${mulish.className} absolute inset-0 bg-[#f9f8f5] transition-colors duration-700 ease-out group-hover:bg-[#DCEDFA] motion-reduce:transition-none`}
       style={{ containerType: "inline-size" }}
       role="img"
       aria-label="A brand board: a poster with a black-and-white portrait in a blue frame, the letters Aa in the Mulish typeface, and the LocalBitcoins logo"
@@ -58,7 +58,7 @@ export default function BrandBoard() {
 
         {/* The typeface. */}
         <div
-          className={`${move} relative flex flex-col justify-between rounded-[2.4cqw] bg-white p-[2.4cqw]`}
+          className={`${move} relative flex flex-col justify-between rounded-[2.4cqw] bg-white p-[2.4cqw] shadow-[0_0_0_1px_rgba(0,0,0,.05),0_1.4cqw_3cqw_-1.6cqw_rgba(0,30,60,.25)]`}
         >
           <span className="text-[1.9cqw] font-bold uppercase tracking-[0.14em] text-[#00375D]/50">
             Mulish
@@ -70,7 +70,7 @@ export default function BrandBoard() {
 
         {/* The logo: white with the colour pin at rest; the original brand-blue tile on hover. */}
         <div
-          className={`${move} relative flex items-center justify-center rounded-[2.4cqw] bg-white`}
+          className={`${move} relative flex items-center justify-center rounded-[2.4cqw] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.05),0_1.4cqw_3cqw_-1.6cqw_rgba(0,30,60,.25)]`}
         >
           <Image
             src={`${P}/pin-colour.webp`}

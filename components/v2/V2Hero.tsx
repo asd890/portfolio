@@ -37,17 +37,17 @@ const HEADLINE: { w: string; peek?: PeekId; mark?: MarkKind }[] = [
 const PEEKS: Record<PeekId, { href: string; src: string; label: string }> = {
   lbc: {
     href: "/projects/localbitcoins",
-    src: "/projects/lbc-thumb8.jpg",
+    src: "/projects/lbc-thumb9.jpg",
     label: "LocalBitcoins",
   },
   valmet: {
     href: "/projects/valmet",
-    src: "/projects/valmet/thumb13.jpg",
+    src: "/projects/valmet/thumb15.jpg",
     label: "Valmet",
   },
   nibnote: {
     href: "/projects/nibnote",
-    src: "/projects/nibnote/thumb12.jpg",
+    src: "/projects/nibnote/thumb13.jpg",
     label: "Nibnote",
   },
 };

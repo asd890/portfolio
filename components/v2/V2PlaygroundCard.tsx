@@ -21,19 +21,9 @@ export default function V2PlaygroundCard() {
   return (
     <Link
       href="/playground"
-      className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#eceae5] cursor-none md:h-[300px] md:flex-row"
+      className="group relative flex flex-col gap-2 rounded-3xl bg-[#eceae5] p-3 cursor-none md:h-[300px] md:flex-row"
     >
-      {/* The site's grid, fading towards the text */}
-      <div
-        aria-hidden
-        className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_20%,#000)] md:[mask-image:linear-gradient(to_right,transparent_25%,#000_70%)]"
-        style={{
-          backgroundImage: "linear-gradient(to right, rgba(10,10,10,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.07) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className="relative flex flex-col justify-between px-[22px] pt-7 md:w-[38%] md:shrink-0 md:px-10 md:py-9">
+      <div className="relative flex flex-col justify-between px-2.5 pb-2 pt-4 md:w-[36%] md:shrink-0 md:px-7 md:py-6">
         <div>
           <h3
             className="font-[family-name:var(--font-inter)] font-semibold tracking-tight text-[#0a0a0a]"
@@ -50,24 +40,40 @@ export default function V2PlaygroundCard() {
         </span>
       </div>
 
-      <div aria-hidden className="relative mx-3 mt-6 aspect-[2/1] md:mx-0 md:mr-8 md:mt-0 md:flex-1 md:self-end">
-        {STICKERS.map((s, i) => (
-          <div
-            key={s.id}
-            className="absolute transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:-translate-y-3 group-focus-visible:-translate-y-3"
-            style={{ left: `${s.x}%`, bottom: `${s.y * 2}%`, width: `${s.w}%`, transitionDelay: `${i * 30}ms` }}
-          >
-            <Image
-              src={`/playground/st-${s.id}.webp`}
-              alt=""
-              width={400}
-              height={Math.round(400 * s.h)}
-              sizes="(max-width: 768px) 33vw, 200px"
-              className="h-auto w-full"
-              style={{ transform: `rotate(${s.turn}deg)` }}
-            />
-          </div>
-        ))}
+      {/* The picture panel: the same light warm white and faint grid as the project pictures. */}
+      <div
+        aria-hidden
+        className="relative flex items-end justify-center overflow-hidden rounded-2xl pt-6 md:flex-1"
+        style={{
+          background: "linear-gradient(125deg,#fdfcfa 0%,#f9f8f5 55%,#f3f2ee 100%)",
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div className="relative aspect-[2/1] w-[92%] md:w-[86%]">
+          {STICKERS.map((s, i) => (
+            <div
+              key={s.id}
+              className="absolute transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:-translate-y-3 group-focus-visible:-translate-y-3"
+              style={{ left: `${s.x}%`, bottom: `${s.y * 2}%`, width: `${s.w}%`, transitionDelay: `${i * 30}ms` }}
+            >
+              <Image
+                src={`/playground/st-${s.id}.webp`}
+                alt=""
+                width={400}
+                height={Math.round(400 * s.h)}
+                sizes="(max-width: 768px) 33vw, 200px"
+                className="h-auto w-full"
+                style={{ transform: `rotate(${s.turn}deg)` }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </Link>
   );
