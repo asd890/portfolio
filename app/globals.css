@@ -85,3 +85,17 @@ body {
 .type-slider:focus-visible { outline: none; }
 .type-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #006EB9; }
 .type-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #006EB9; }
+
+/* Homepage hero: slow drifting lights and a fine grain. */
+@keyframes hero-drift-a { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-9%,7%,0) scale(1.12); } 100% { transform: translate3d(5%,-5%,0) scale(0.94); } }
+@keyframes hero-drift-b { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(12%,10%,0) scale(0.9); } 100% { transform: translate3d(4%,16%,0) scale(1.1); } }
+@keyframes hero-drift-c { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(14%,-8%,0) scale(1.08); } 100% { transform: translate3d(-8%,-4%,0) scale(1); } }
+.hero-drift-a { animation: hero-drift-a 22s ease-in-out infinite alternate; will-change: transform; }
+.hero-drift-b { animation: hero-drift-b 28s ease-in-out infinite alternate; will-change: transform; }
+.hero-drift-c { animation: hero-drift-c 34s ease-in-out infinite alternate; will-change: transform; }
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift-a, .hero-drift-b, .hero-drift-c { animation: none; }
+}

@@ -358,14 +358,18 @@ export default function HeroExploded({ reduced, onShape }: { reduced: boolean; o
       const base = wrap.current?.getBoundingClientRect();
       if (base) {
         const rs = marks.current.map((m) => m?.getBoundingClientRect());
-        const col = Math.max(...marks.current.map((m) => m?.parentElement?.getBoundingClientRect().right ?? 0)) - base.left + 14;
+        /* The column sits right of the stack, but never so far that a label runs off the screen. */
+        const widest = Math.max(...labels.current.map((l) => l?.scrollWidth ?? 0));
+        const room = window.innerWidth - base.left - 10 - widest;
+        const col = Math.min(room, Math.max(...marks.current.map((m) => m?.parentElement?.getBoundingClientRect().right ?? 0)) - base.left + 14);
         rs.forEach((r, i) => {
           const l = labels.current[i];
           if (!r || !l) return;
           const x = r.left - base.left;
-          l.style.transform = `translate(${x}px, ${r.top - base.top - 6}px)`;
+          const lx = Math.min(x, col - 12);
+          l.style.transform = `translate(${lx}px, ${r.top - base.top - 6}px)`;
           const line = l.firstElementChild as HTMLElement | null;
-          if (line) line.style.width = `${Math.max(12, col - x)}px`;
+          if (line) line.style.width = `${Math.max(12, col - lx)}px`;
         });
       }
       raf = requestAnimationFrame(place);

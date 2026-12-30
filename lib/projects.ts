@@ -33,6 +33,8 @@ export interface Project {
   accentColor?: string;
   /** Thumbnail shown on the homepage scroll section. */
   image?: string;
+  /** The same picture on its full-colour background, shown on hover (the resting one has a grey background). */
+  hoverImage?: string;
   /** Full-bleed hero image for the project detail page. Falls back to `image` if omitted. */
   heroImage?: string;
   /** Animated hero. Two art-directed crops rather than one video scaled down, so
@@ -87,7 +89,8 @@ const allProjects: Project[] = [
     tools: ["Figma", "Illustrator", "After Effects"],
     industry: "Fintech / Crypto / P2P Marketplace",
     accentColor: "#207ab7",
-    image: "/projects/lbc-thumb3.jpg",
+    image: "/projects/lbc-thumb8.jpg",
+    hoverImage: "/projects/lbc-thumb8-bright.jpg",
     heroImage: "/projects/lbcbanner2.jpg",
     heroVideo: {
       desktop: "/projects/lbc-hero-desktop.mp4",
@@ -183,7 +186,8 @@ const allProjects: Project[] = [
     tools: ["Figma"],
     industry: "Industrial Automation",
     accentColor: "#23272d",
-    image: "/projects/valmet/thumb4.jpg",
+    image: "/projects/valmet/thumb13.jpg",
+    hoverImage: "/projects/valmet/thumb14-bright.jpg",
     customBody: "valmet",
     nextLead: "Next, the small windows people use to run very large machines.",
     closing: "A good day is when the machine, the screens and the people all work together.",
@@ -202,7 +206,8 @@ const allProjects: Project[] = [
     tools: ["SwiftUI", "React", "Supabase", "Claude Code"],
     industry: "Productivity / Note-taking",
     accentColor: "#1b2a4a",
-    image: "/projects/nibnote/thumb7.jpg",
+    image: "/projects/nibnote/thumb12.jpg",
+    hoverImage: "/projects/nibnote/thumb12-bright.jpg",
     heroImage: "/projects/nibnote/hero10.jpg",
     customBody: "nibnote",
     liveUrl: "https://nibnote.app",
