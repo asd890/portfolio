@@ -121,6 +121,13 @@ export default function V2Hero() {
           {x.w}
         </motion.span>
       </span>
+      {/* On wide screens the handwritten note hangs off the end of the last word ("ships."),
+          so it follows the word wherever the headline breaks. */}
+      {x.i === HEADLINE.length - 1 && (
+        <span className="pointer-events-none absolute left-full top-[42%] ml-[0.22em] hidden -rotate-3 lg:block">
+          <HandNote reduced={reduced} className="h-auto w-[clamp(18rem,27vw,25rem)] max-w-none" />
+        </span>
+      )}
       {exp.has("marks") && x.mark && (
         <HandMark
           kind={x.mark}
@@ -192,13 +199,6 @@ export default function V2Hero() {
           </motion.div>
 
           <div className="relative">
-            {/* The handwritten note, in the space beside "ships." on wide screens. */}
-            <div className="pointer-events-none absolute -bottom-[7%] left-[40%] hidden -rotate-3 lg:block">
-              <HandNote
-                reduced={reduced}
-                className="h-auto w-[clamp(19rem,30vw,27rem)]"
-              />
-            </div>
 
             <motion.h1
               variants={container}
